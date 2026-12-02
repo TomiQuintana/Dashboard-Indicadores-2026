@@ -364,10 +364,15 @@
             <div class="card-header">
               <div>
                 <h3 id="title-mapa-novedades">Vigilancia Regulatoria: Novedades por País</h3>
-                <span class="subtitle-mapa">Pasa el cursor sobre cada país para consultar la cantidad registrada en el período.</span>
+                <span class="subtitle-mapa" id="subtitle-mapa">Pasa el cursor sobre cada país para consultar la cantidad registrada en el período.</span>
               </div>
               <div class="map-header-right">
-                <div class="filter-toggle-group map-toggle-group">
+                <select id="select-anio-mapa" class="mini-select" aria-label="Año Vigilancia Regulatoria">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025 (Anual)</option>
+                  <option value="2024">2024 (Anual)</option>
+                </select>
+                <div class="filter-toggle-group map-toggle-group" id="map-toggle-wrapper">
                   <button type="button" class="btn-toggle active" id="btn-mapa-periodo">Período</button>
                   <button type="button" class="btn-toggle" id="btn-mapa-acumulado">Acumulado</button>
                 </div>

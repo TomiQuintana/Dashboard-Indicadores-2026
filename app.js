@@ -168,12 +168,35 @@ const novedadesPorMes = [
 const nombresPaisesES = {
   "ARG": "Argentina", "BRA": "Brasil", "MEX": "México", "CHL": "Chile",
   "COL": "Colombia", "URY": "Uruguay", "PER": "Perú", "ECU": "Ecuador",
-  "BOL": "Bolivia", "PRY": "Paraguay", "USA": "Estados Unidos",
+  "BOL": "Bolivia", "PRY": "Paraguay", "USA": "Estados Unidos", "CAN": "Canadá",
   "ESP": "España", "ITA": "Italia", "DEU": "Alemania", "FRA": "Francia",
-  "GBR": "Reino Unido", "CHN": "China", "KOR": "Corea del Sur",
+  "PRT": "Portugal", "GBR": "Reino Unido", "CHN": "China", "KOR": "Corea del Sur",
   "SAU": "Arabia Saudita", "VNM": "Vietnam", "TUR": "Turquía",
   "GTM": "Guatemala", "MAR": "Marruecos", "SRB": "Serbia",
-  "CPV": "Cabo Verde", "PAN": "Panamá", "THA": "Tailandia"
+  "CPV": "Cabo Verde", "PAN": "Panamá", "THA": "Tailandia",
+  "CUB": "Cuba", "NIC": "Nicaragua", "CRI": "Costa Rica", "SLV": "El Salvador",
+  "HND": "Honduras", "MOZ": "Mozambique", "TWN": "Taiwán", "MUS": "Mauricio",
+  "ZAF": "Sudáfrica", "ISR": "Israel", "HTI": "Haití", "LBR": "Liberia",
+  "KNA": "San Cristóbal y Nieves", "TTO": "Trinidad y Tobago", "JPN": "Japón",
+  "OMN": "Omán", "JOR": "Jordania", "AGO": "Angola", "LBN": "Líbano",
+  "TZA": "Tanzania", "RUS": "Rusia", "IND": "India", "MYS": "Malasia",
+  "AUS": "Australia", "ATG": "Antigua y Barbuda",
+  "AUT": "Austria", "BEL": "Bélgica", "BGR": "Bulgaria", "HRV": "Croacia",
+  "CYP": "Chipre", "CZE": "República Checa", "DNK": "Dinamarca", "EST": "Estonia",
+  "FIN": "Finlandia", "GRC": "Grecia", "HUN": "Hungría", "IRL": "Irlanda",
+  "LVA": "Letonia", "LTU": "Lituania", "LUX": "Luxemburgo", "MLT": "Malta",
+  "NLD": "Países Bajos", "POL": "Polonia", "ROU": "Rumania", "SVK": "Eslovaquia",
+  "SVN": "Eslovenia", "SWE": "Suecia", "IDN": "Indonesia", "PHL": "Filipinas",
+  "SGP": "Singapur", "KHM": "Camboya", "LAO": "Laos", "MMR": "Myanmar", "BRN": "Brunéi"
+};
+
+// Novedades Regulatorias Acumuladas de Años Anteriores (DF-Vig Reg2024-25)
+const novedadesHistoricasAnual = {"2024": {"total": 498, "paises": {"PAN": 9, "SLV": 3, "ARG": 186, "CHN": 2, "COL": 8, "NIC": 6, "VNM": 3, "USA": 9, "BRA": 65, "GBR": 15, "TUR": 1, "THA": 5, "PRY": 4, "ECU": 11, "TZA": 1, "CUB": 8, "BOL": 5, "ZAF": 2, "PER": 7, "CAN": 16, "LBN": 1, "KOR": 2, "JPN": 1, "TWN": 2, "CPV": 2, "CRI": 3, "AGO": 1, "MOZ": 3, "PRT": 1, "MUS": 2, "JOR": 1, "OMN": 1, "LBR": 1, "MAR": 1, "TTO": 1, "HND": 2, "GTM": 1, "HTI": 1, "ISR": 2, "KNA": 1, "ESP": 1}, "bloques": {"UE": 101}}, "2025": {"total": 555, "paises": {"ARG": 229, "BRA": 53, "USA": 20, "PER": 27, "CAN": 9, "GBR": 13, "AGO": 5, "URY": 6, "PAN": 10, "ISR": 4, "MEX": 13, "PRY": 21, "ECU": 10, "ZAF": 2, "MOZ": 1, "CHN": 5, "GTM": 2, "CUB": 4, "BOL": 3, "ATG": 1, "COL": 9, "JPN": 6, "MYS": 1, "SLV": 4, "THA": 3, "ESP": 7, "NIC": 4, "JOR": 1, "CRI": 3, "RUS": 2, "IND": 2, "TWN": 1, "HND": 3, "AUS": 1, "KOR": 1, "CHL": 1}, "bloques": {"UE": 64, "SIECA": 3, "ASEAN": 1}}};
+
+const miembrosBloquesMapa = {
+  UE: ['AUT','BEL','BGR','HRV','CYP','CZE','DNK','EST','FIN','FRA','DEU','GRC','HUN','IRL','ITA','LVA','LTU','LUX','MLT','NLD','POL','PRT','ROU','SVK','SVN','ESP','SWE'],
+  SIECA: ['CRI','SLV','GTM','HND','NIC','PAN'],
+  ASEAN: ['BRN','KHM','IDN','LAO','MYS','MMR','PHL','SGP','THA','VNM']
 };
 
 function consolidarNovedades(indices) {
@@ -355,46 +378,97 @@ function actualizarCapaMapa() {
   if (!mapaMundial || !geojsonData) return;
   if (geojsonLayer) mapaMundial.removeLayer(geojsonLayer);
 
+  const selectAnioMapa = document.getElementById('select-anio-mapa');
+  const anioMapa = selectAnioMapa ? selectAnioMapa.value : '2026';
+  const toggleWrapper = document.getElementById('map-toggle-wrapper');
+  const titleMapa = document.getElementById('title-mapa-novedades');
+  const subtitleMapa = document.getElementById('subtitle-mapa');
+  const badgeTotal = document.getElementById('badge-total-novedades');
+  const tagMapa = document.getElementById('tag-mapa');
+
   const mesCorte = getMesCorte();
-  let datosPeriodo;
-  if (modoMapa === 'acumulado') {
-    const indices = Array.from({ length: mesCorte + 1 }, (_, i) => i);
-    datosPeriodo = consolidarNovedades(indices);
+  let datosPeriodo = {};
+  let bloquesPeriodo = {};
+  let totalPeriodo = 0;
+
+  if (anioMapa === '2026') {
+    if (toggleWrapper) toggleWrapper.style.display = 'flex';
+    if (modoMapa === 'acumulado') {
+      const indices = Array.from({ length: mesCorte + 1 }, (_, i) => i);
+      datosPeriodo = consolidarNovedades(indices);
+    } else {
+      datosPeriodo = modoFiltro === 'mes'
+        ? (novedadesPorMes[currentSelectedMonth] || {})
+        : (novedadesPorTrimestre[currentSelectedQuarter] || {});
+    }
+    Object.values(datosPeriodo).forEach(cant => totalPeriodo += cant);
+
+    const labelPer = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    if (titleMapa) titleMapa.textContent = 'Vigilancia Regulatoria: Novedades por País';
+    if (subtitleMapa) subtitleMapa.textContent = 'Pasa el cursor sobre cada país para consultar la cantidad registrada en el período.';
+    if (tagMapa) {
+      tagMapa.textContent = modoMapa === 'acumulado'
+        ? `Acumulado Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`
+        : labelPer;
+    }
   } else {
-    datosPeriodo = modoFiltro === 'mes'
-      ? (novedadesPorMes[currentSelectedMonth] || {})
-      : (novedadesPorTrimestre[currentSelectedQuarter] || {});
+    if (toggleWrapper) toggleWrapper.style.display = 'none';
+    const hist = novedadesHistoricasAnual[anioMapa];
+    if (hist) {
+      datosPeriodo = hist.paises || {};
+      bloquesPeriodo = hist.bloques || {};
+      totalPeriodo = hist.total || 0;
+    }
+    const detalleBloques = Object.entries(bloquesPeriodo).map(([b, c]) => `${b}: ${c}`).join(' | ');
+    if (titleMapa) titleMapa.textContent = `Vigilancia Regulatoria: Acumulado Anual ${anioMapa}`;
+    if (subtitleMapa) {
+      subtitleMapa.textContent = detalleBloques
+        ? `Acumulado completo ${anioMapa} (incluye bloques regionales — ${detalleBloques}). Pasa el cursor sobre cada país.`
+        : `Acumulado completo ${anioMapa}. Pasa el cursor sobre cada país.`;
+    }
+    if (tagMapa) tagMapa.textContent = `Acumulado ${anioMapa}`;
   }
 
-  let totalPeriodo = 0;
-  Object.values(datosPeriodo).forEach(cant => totalPeriodo += cant);
-  const badgeTotal = document.getElementById('badge-total-novedades');
   if (badgeTotal) badgeTotal.textContent = `Total Novedades: ${totalPeriodo}`;
 
-  const tagMapa = document.getElementById('tag-mapa');
-  if (tagMapa) {
-    tagMapa.textContent = modoMapa === 'acumulado'
-      ? `Acumulado Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`
-      : (modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter);
+  function obtenerInfoPais(iso) {
+    const directo = datosPeriodo[iso] || 0;
+    let extraBloques = 0;
+    const etiquetasBloques = [];
+    Object.entries(bloquesPeriodo).forEach(([bloque, cant]) => {
+      if (miembrosBloquesMapa[bloque] && miembrosBloquesMapa[bloque].includes(iso)) {
+        extraBloques += cant;
+        etiquetasBloques.push(`Bloque ${bloque}: +${cant}`);
+      }
+    });
+    return { directo, totalVisual: directo + extraBloques, etiquetasBloques };
   }
 
   geojsonLayer = L.geoJson(geojsonData, {
-    style: feature => ({
-      fillColor: getColorNovedades(datosPeriodo[feature.id] || 0),
-      weight: 1,
-      opacity: 1,
-      color: '#cbd5e1',
-      fillOpacity: 0.85
-    }),
+    style: feature => {
+      const info = obtenerInfoPais(feature.id);
+      return {
+        fillColor: getColorNovedades(info.totalVisual),
+        weight: 1,
+        opacity: 1,
+        color: '#cbd5e1',
+        fillOpacity: 0.85
+      };
+    },
     onEachFeature: (feature, layer) => {
       const iso = feature.id;
       const nombreES = nombresPaisesES[iso] || feature.properties.name;
-      const cantidad = datosPeriodo[iso] || 0;
+      const info = obtenerInfoPais(iso);
+
+      const bloqueHtml = info.etiquetasBloques.length > 0
+        ? `<span>${info.etiquetasBloques.join(' · ')}</span>`
+        : '';
 
       layer.bindTooltip(`
         <div class="map-tooltip-content">
           <strong>${nombreES}</strong>
-          <span>Novedades: <b>${cantidad}</b></span>
+          <span>Novedades país: <b>${info.directo}</b></span>
+          ${bloqueHtml}
         </div>
       `, { sticky: true, direction: 'auto', className: 'custom-map-tooltip' });
 
@@ -1073,6 +1147,12 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarEvolutivoProceso('advocacy', chartEvolAdvocacy, 'select-anio-advocacy', 'tag-advocacy', 'note-advocacy', false));
   document.getElementById('select-anio-proyectos').addEventListener('change', () =>
     actualizarEvolutivoProceso('proyectos', chartEvolProyectos, 'select-anio-proyectos', 'tag-proyectos', 'note-proyectos', false));
+
+  // Filtro de año del Mapa
+  const selAnioMapa = document.getElementById('select-anio-mapa');
+  if (selAnioMapa) {
+    selAnioMapa.addEventListener('change', actualizarCapaMapa);
+  }
 
   // Toggle Mapa Período / Acumulado
   const btnMapaPer = document.getElementById('btn-mapa-periodo');

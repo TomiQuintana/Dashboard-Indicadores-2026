@@ -77,6 +77,9 @@ const historicoHorasProcesoAnual = {
   2021: [352.10, 151.65,  137.55,  0.0,    1.50]
 };
 
+// Datos consolidados anuales (Informes Anuales 2022 - 2025)
+const historicoInformesAnuales = {"2022": {"solic": {"ing": 743, "sol": 646, "sla": 461}, "tareas": {"ing": 1733, "fin": 1680, "ontime": 999}, "infullProc": [91.8, 85.4, 92.0, 73.7, 44.4, 86.9], "ontimeProc": [42.9, 59.8, 72.6, 36.8, 27.8, 62.0], "horasReg": null, "areasSolic": [7.56, 11.47, 10.04, 3.78, 1.56, 3.0, 4.04], "topAreas": [{"label": "ALA", "valor": 304, "color": "#1f618d"}, {"label": "I+D Alimentos", "valor": 88, "color": "#1b5e20"}, {"label": "I+D Brasil", "valor": 77, "color": "#2e7d32"}, {"label": "I+D Bagley", "valor": 58, "color": "#0288d1"}, {"label": "I+D Ingrecor", "valor": 31, "color": "#7b1fa2"}, {"label": "I+D Confectionary", "valor": 29, "color": "#a04000"}, {"label": "Sin valor", "valor": 29, "color": "#1e4620"}, {"label": "I+D Chile", "valor": 23, "color": "#102a43"}, {"label": "Calidad Bagley", "valor": 16, "color": "#006064"}, {"label": "RT Uruguay", "valor": 14, "color": "#1a365d"}, {"label": "Logistica Comex", "valor": 14, "color": "#6a1b9a"}, {"label": "I+D México", "valor": 12, "color": "#00838f"}, {"label": "Desarrollo Nutricional", "valor": 10, "color": "#d84315"}, {"label": "Logistica COMEX", "valor": 8, "color": "#0d381e"}, {"label": "Calidad Alimentos", "valor": 8, "color": "#4a148c"}], "todasAreas": [{"label": "ALA", "valor": 304, "color": "#1f618d"}, {"label": "I+D Alimentos", "valor": 88, "color": "#1b5e20"}, {"label": "I+D Brasil", "valor": 77, "color": "#2e7d32"}, {"label": "I+D Bagley", "valor": 58, "color": "#0288d1"}, {"label": "I+D Ingrecor", "valor": 31, "color": "#7b1fa2"}, {"label": "I+D Confectionary", "valor": 29, "color": "#a04000"}, {"label": "Sin valor", "valor": 29, "color": "#1e4620"}, {"label": "I+D Chile", "valor": 23, "color": "#102a43"}, {"label": "Calidad Bagley", "valor": 16, "color": "#006064"}, {"label": "RT Uruguay", "valor": 14, "color": "#1a365d"}, {"label": "Logistica Comex", "valor": 14, "color": "#6a1b9a"}, {"label": "I+D México", "valor": 12, "color": "#00838f"}, {"label": "Desarrollo Nutricional", "valor": 10, "color": "#d84315"}, {"label": "Logistica COMEX", "valor": 8, "color": "#0d381e"}, {"label": "Calidad Alimentos", "valor": 8, "color": "#4a148c"}, {"label": "RT Paraguay", "valor": 6, "color": "#0277bd"}, {"label": "Calidad Ingrecor", "valor": 6, "color": "#283593"}, {"label": "Calidad Confectionary", "valor": 5, "color": "#e65100"}, {"label": "Nvos Negocios Funcionales", "valor": 4, "color": "#388e3c"}, {"label": "Calidad Corporativa", "valor": 3, "color": "#00695c"}, {"label": "I+D Ardion", "valor": 3, "color": "#1565c0"}, {"label": "MKT Regional", "valor": 3, "color": "#558b2f"}, {"label": "I+D Cartocor", "valor": 2, "color": "#6d4c41"}, {"label": "Seg Alimentaria Corporativa", "valor": 2, "color": "#37474f"}, {"label": "Serv Centrales", "valor": 2, "color": "#ad1457"}, {"label": "Legales Corporativo", "valor": 2, "color": "#455a64"}, {"label": "RT Bolivia", "valor": 2, "color": "#5d4037"}, {"label": "Sustentabilidad", "valor": 1, "color": "#c2185b"}, {"label": "MAHPI Corporativo", "valor": 1, "color": "#00796b"}, {"label": "Comex", "valor": 1, "color": "#ef6c00"}, {"label": "I+D Perú", "valor": 1, "color": "#bf360c"}, {"label": "Gestión Agrícola", "valor": 1, "color": "#546e7a"}, {"label": "Calidad Cartocor", "valor": 1, "color": "#3949ab"}], "totalSolicAreas": 767, "tiposTareas": [{"label": "Reunión/Participación de espacios", "valor": 411, "color": "#1a5276"}, {"label": "Revisar Información", "valor": 172, "color": "#196f3d"}, {"label": "Ejecución de actividad", "valor": 156, "color": "#d35400"}, {"label": "Estudio de impacto para la Compañía", "valor": 140, "color": "#1e8449"}, {"label": "Búsqueda de información asociada al tema", "valor": 134, "color": "#8e44ad"}, {"label": "Actualizar/modificar documento", "valor": 130, "color": "#239b56"}, {"label": "Comunicar Interesados", "valor": 95, "color": "#ba4a00"}, {"label": "Estudiar e interpretar la reglamentación", "valor": 91, "color": "#145a32"}, {"label": "Consulta a externos/ solicitud proveedor", "valor": 82, "color": "#5b2c6f"}, {"label": "Búsqueda de reglamentación", "valor": 80, "color": "#0e6251"}, {"label": "Generación de criterios", "valor": 57, "color": "#2980b9"}, {"label": "Interconsulta a otras áreas", "valor": 54, "color": "#e67e22"}, {"label": "Capacitación", "valor": 33, "color": "#27ae60"}, {"label": "Pago", "valor": 28, "color": "#21618c"}, {"label": "Creación de documento", "valor": 24, "color": "#6c3483"}, {"label": "Reclamos/SNC/Felicitaciones", "valor": 20, "color": "#117864"}, {"label": "Elevar posición a sectores externos", "valor": 15, "color": "#935116"}, {"label": "Elevar la necesidad al area", "valor": 5, "color": "#2e4053"}, {"label": "Crear herramienta de formación", "valor": 3, "color": "#1a5276"}, {"label": "Estudio de antecedentes", "valor": 3, "color": "#196f3d"}], "totalTareasTipos": 1733}, "2023": {"solic": {"ing": 733, "sol": 698, "sla": 528}, "tareas": {"ing": 1887, "fin": 1855, "ontime": 855}, "infullProc": [93.1, 96.1, 96.4, 69.2, 75.0, 95.2], "ontimeProc": [63.9, 74.9, 72.1, 46.2, 50.0, 72.0], "horasReg": 60.5, "areasSolic": [7.79, 11.41, 8.05, 4.83, 2.42, 3.76, 3.62], "topAreas": [{"label": "ALA", "valor": 272, "color": "#1f618d"}, {"label": "I+D Alimentos", "valor": 85, "color": "#1b5e20"}, {"label": "Sin valor", "valor": 72, "color": "#2e7d32"}, {"label": "I+D Brasil", "valor": 60, "color": "#0288d1"}, {"label": "I+D Bagley", "valor": 58, "color": "#7b1fa2"}, {"label": "I+D Confectionary", "valor": 36, "color": "#a04000"}, {"label": "I+D Chile", "valor": 28, "color": "#1e4620"}, {"label": "I+D Ingrecor", "valor": 27, "color": "#102a43"}, {"label": "I+D México", "valor": 18, "color": "#006064"}, {"label": "Calidad Alimentos", "valor": 10, "color": "#1a365d"}, {"label": "RT Paraguay", "valor": 9, "color": "#6a1b9a"}, {"label": "Desarrollo Nutricional", "valor": 8, "color": "#00838f"}, {"label": "RT Uruguay", "valor": 7, "color": "#d84315"}, {"label": "Op COMEX", "valor": 6, "color": "#0d381e"}, {"label": "Calidad Ingrecor", "valor": 6, "color": "#4a148c"}], "todasAreas": [{"label": "ALA", "valor": 272, "color": "#1f618d"}, {"label": "I+D Alimentos", "valor": 85, "color": "#1b5e20"}, {"label": "Sin valor", "valor": 72, "color": "#2e7d32"}, {"label": "I+D Brasil", "valor": 60, "color": "#0288d1"}, {"label": "I+D Bagley", "valor": 58, "color": "#7b1fa2"}, {"label": "I+D Confectionary", "valor": 36, "color": "#a04000"}, {"label": "I+D Chile", "valor": 28, "color": "#1e4620"}, {"label": "I+D Ingrecor", "valor": 27, "color": "#102a43"}, {"label": "I+D México", "valor": 18, "color": "#006064"}, {"label": "Calidad Alimentos", "valor": 10, "color": "#1a365d"}, {"label": "RT Paraguay", "valor": 9, "color": "#6a1b9a"}, {"label": "Desarrollo Nutricional", "valor": 8, "color": "#00838f"}, {"label": "RT Uruguay", "valor": 7, "color": "#d84315"}, {"label": "Op COMEX", "valor": 6, "color": "#0d381e"}, {"label": "Calidad Ingrecor", "valor": 6, "color": "#4a148c"}, {"label": "Com. Inst. y Serv.MKT", "valor": 5, "color": "#0277bd"}, {"label": "Logistica Comex", "valor": 5, "color": "#283593"}, {"label": "Logistica COMEX", "valor": 4, "color": "#e65100"}, {"label": "RT Bolivia", "valor": 4, "color": "#388e3c"}, {"label": "Seg Alimentaria Corporativa", "valor": 4, "color": "#00695c"}, {"label": "Calidad Corporativa", "valor": 3, "color": "#1565c0"}, {"label": "Calidad Confectionary", "valor": 3, "color": "#558b2f"}, {"label": "I+D Funcionales", "valor": 3, "color": "#6d4c41"}, {"label": "MKT Regional", "valor": 2, "color": "#37474f"}, {"label": "Alimentos Calidad", "valor": 2, "color": "#ad1457"}, {"label": "I+D Cartocor", "valor": 1, "color": "#455a64"}, {"label": "Comex", "valor": 1, "color": "#5d4037"}, {"label": "Nvos Negocios Funcionales", "valor": 1, "color": "#c2185b"}, {"label": "Calidad Corporativo", "valor": 1, "color": "#00796b"}, {"label": "Calidad Cartocor", "valor": 1, "color": "#ef6c00"}, {"label": "Administración Bolivia", "valor": 1, "color": "#bf360c"}, {"label": "Calidad Bagley", "valor": 1, "color": "#546e7a"}, {"label": "SAC", "valor": 1, "color": "#3949ab"}], "totalSolicAreas": 745, "tiposTareas": [{"label": "Reunión/Participación de espacios", "valor": 478, "color": "#1a5276"}, {"label": "Actualizar/modificar documento", "valor": 258, "color": "#196f3d"}, {"label": "Revisar Información", "valor": 162, "color": "#d35400"}, {"label": "Ejecución de actividad", "valor": 151, "color": "#1e8449"}, {"label": "Búsqueda de información asociada al tema", "valor": 133, "color": "#8e44ad"}, {"label": "Búsqueda de reglamentación", "valor": 131, "color": "#239b56"}, {"label": "Consulta a externos/ solicitud proveedor", "valor": 122, "color": "#ba4a00"}, {"label": "Comunicar Interesados", "valor": 88, "color": "#145a32"}, {"label": "Generación de criterios", "valor": 71, "color": "#5b2c6f"}, {"label": "Estudio de impacto para la Compañía", "valor": 67, "color": "#0e6251"}, {"label": "Interconsulta a otras áreas", "valor": 50, "color": "#2980b9"}, {"label": "Estudiar e interpretar la reglamentación", "valor": 49, "color": "#e67e22"}, {"label": "Pago", "valor": 48, "color": "#27ae60"}, {"label": "Elevar posición a sectores externos", "valor": 18, "color": "#21618c"}, {"label": "Reclamos/SNC/Felicitaciones", "valor": 18, "color": "#6c3483"}, {"label": "Creación de documento", "valor": 13, "color": "#117864"}, {"label": "Capacitación", "valor": 13, "color": "#935116"}, {"label": "Estudio de antecedentes", "valor": 8, "color": "#2e4053"}, {"label": "Elevar la necesidad al area", "valor": 6, "color": "#1a5276"}, {"label": "Traducción de reglamentación", "valor": 2, "color": "#196f3d"}, {"label": "Compra de reglamentación", "valor": 1, "color": "#d35400"}], "totalTareasTipos": 1887}, "2024": {"solic": {"ing": 789, "sol": 775, "sla": 603}, "tareas": {"ing": 2066, "fin": 2060, "ontime": 1874}, "infullProc": [94.3, 99.3, 98.6, 75.0, 86.4, 98.2], "ontimeProc": [62.9, 82.5, 71.2, 37.5, 59.1, 76.4], "horasReg": 78.4, "areasSolic": [7.81, 14.11, 16.88, 5.42, 2.39, 6.8, 3.53], "topAreas": [{"label": "ALA", "valor": 201, "color": "#1f618d"}, {"label": "I+D Brasil", "valor": 134, "color": "#1b5e20"}, {"label": "I+D Alimentos", "valor": 112, "color": "#2e7d32"}, {"label": "I+D Bagley", "valor": 62, "color": "#0288d1"}, {"label": "I+D Chile", "valor": 54, "color": "#7b1fa2"}, {"label": "Sin valor", "valor": 43, "color": "#a04000"}, {"label": "I+D Confectionary", "valor": 43, "color": "#1e4620"}, {"label": "I+D Ingrecor", "valor": 28, "color": "#102a43"}, {"label": "I+D México", "valor": 19, "color": "#006064"}, {"label": "Calidad Alimentos", "valor": 15, "color": "#1a365d"}, {"label": "MKT Confectionary", "valor": 12, "color": "#6a1b9a"}, {"label": "RT Uruguay", "valor": 11, "color": "#00838f"}, {"label": "Logistica Comex", "valor": 10, "color": "#d84315"}, {"label": "Comex", "valor": 6, "color": "#0d381e"}, {"label": "Calidad Packaging", "valor": 6, "color": "#4a148c"}], "todasAreas": [{"label": "ALA", "valor": 201, "color": "#1f618d"}, {"label": "I+D Brasil", "valor": 134, "color": "#1b5e20"}, {"label": "I+D Alimentos", "valor": 112, "color": "#2e7d32"}, {"label": "I+D Bagley", "valor": 62, "color": "#0288d1"}, {"label": "I+D Chile", "valor": 54, "color": "#7b1fa2"}, {"label": "Sin valor", "valor": 43, "color": "#a04000"}, {"label": "I+D Confectionary", "valor": 43, "color": "#1e4620"}, {"label": "I+D Ingrecor", "valor": 28, "color": "#102a43"}, {"label": "I+D México", "valor": 19, "color": "#006064"}, {"label": "Calidad Alimentos", "valor": 15, "color": "#1a365d"}, {"label": "MKT Confectionary", "valor": 12, "color": "#6a1b9a"}, {"label": "RT Uruguay", "valor": 11, "color": "#00838f"}, {"label": "Logistica Comex", "valor": 10, "color": "#d84315"}, {"label": "Comex", "valor": 6, "color": "#0d381e"}, {"label": "Calidad Packaging", "valor": 6, "color": "#4a148c"}, {"label": "Producción Helados", "valor": 5, "color": "#0277bd"}, {"label": "Seg Alimentaria Corporativa", "valor": 4, "color": "#283593"}, {"label": "OTROS", "valor": 4, "color": "#e65100"}, {"label": "DI COMEX", "valor": 3, "color": "#388e3c"}, {"label": "RT Bolivia", "valor": 3, "color": "#00695c"}, {"label": "Innovación", "valor": 2, "color": "#1565c0"}, {"label": "MKT Comex", "valor": 2, "color": "#558b2f"}, {"label": "Logistica COMEX", "valor": 2, "color": "#6d4c41"}, {"label": "Calidad Ingrecor", "valor": 2, "color": "#37474f"}, {"label": "Nvos Negocios Funcionales", "valor": 1, "color": "#ad1457"}, {"label": "Papel Misionero MAHPI", "valor": 1, "color": "#455a64"}, {"label": "Gestión Agrícola", "valor": 1, "color": "#5d4037"}, {"label": "MKT ALIMENTOS", "valor": 1, "color": "#c2185b"}, {"label": "Nutrición", "valor": 1, "color": "#00796b"}, {"label": "Com. Inst. y Serv.MKT", "valor": 1, "color": "#ef6c00"}, {"label": "Calidad Confectionary", "valor": 1, "color": "#bf360c"}, {"label": "Calidad Bagley", "valor": 1, "color": "#546e7a"}, {"label": "RT Paraguay", "valor": 1, "color": "#3949ab"}, {"label": "I+D Ardion", "valor": 1, "color": "#00897b"}, {"label": "Angola", "valor": 1, "color": "#0097a7"}], "totalSolicAreas": 794, "tiposTareas": [{"label": "Reunión/Participación de espacios", "valor": 553, "color": "#1a5276"}, {"label": "Actualizar/modificar documento", "valor": 365, "color": "#196f3d"}, {"label": "Revisar Información", "valor": 279, "color": "#d35400"}, {"label": "Búsqueda de reglamentación", "valor": 108, "color": "#1e8449"}, {"label": "Estudiar e interpretar la reglamentación", "valor": 108, "color": "#8e44ad"}, {"label": "Consulta a externos/ solicitud proveedor", "valor": 89, "color": "#239b56"}, {"label": "Generación de criterios", "valor": 87, "color": "#ba4a00"}, {"label": "Ejecución de actividad", "valor": 83, "color": "#145a32"}, {"label": "Búsqueda de información asociada al tema", "valor": 78, "color": "#5b2c6f"}, {"label": "Comunicar Interesados", "valor": 70, "color": "#0e6251"}, {"label": "Estudio de impacto para la Compañía", "valor": 57, "color": "#2980b9"}, {"label": "Pago", "valor": 55, "color": "#e67e22"}, {"label": "Interconsulta a otras áreas", "valor": 54, "color": "#27ae60"}, {"label": "Capacitación", "valor": 27, "color": "#21618c"}, {"label": "Elevar posición a sectores externos", "valor": 21, "color": "#6c3483"}, {"label": "Creación de documento", "valor": 20, "color": "#117864"}, {"label": "Estudio de antecedentes", "valor": 5, "color": "#935116"}, {"label": "Reclamos/SNC/Felicitaciones", "valor": 3, "color": "#2e4053"}, {"label": "Elevar la necesidad al area", "valor": 2, "color": "#1a5276"}, {"label": "Compra de reglamentación", "valor": 1, "color": "#196f3d"}, {"label": "Traducción de reglamentación", "valor": 1, "color": "#d35400"}], "totalTareasTipos": 2066}, "2025": {"solic": {"ing": 722, "sol": 713, "sla": 617}, "tareas": {"ing": 1848, "fin": 1839, "ontime": 1738}, "infullProc": [96.3, 99.5, 99.1, 66.7, 94.1, 98.8], "ontimeProc": [77.8, 90.6, 80.8, 22.2, 64.7, 85.5], "horasReg": 73.4, "areasSolic": [9.81, 6.27, 13.76, 9.54, 1.77, 6.4, 5.04], "topAreas": [{"label": "ALA", "valor": 202, "color": "#1f618d"}, {"label": "I+D Brasil", "valor": 101, "color": "#1b5e20"}, {"label": "I+D Bagley", "valor": 72, "color": "#2e7d32"}, {"label": "I+D Confectionary", "valor": 70, "color": "#0288d1"}, {"label": "I+D Chile", "valor": 47, "color": "#7b1fa2"}, {"label": "I+D Alimentos", "valor": 46, "color": "#a04000"}, {"label": "I+D Ingrecor", "valor": 37, "color": "#1e4620"}, {"label": "Logistica Comex", "valor": 21, "color": "#102a43"}, {"label": "Calidad Alimentos", "valor": 18, "color": "#006064"}, {"label": "MKT Confectionary", "valor": 18, "color": "#1a365d"}, {"label": "RT Uruguay", "valor": 13, "color": "#6a1b9a"}, {"label": "I+D México", "valor": 13, "color": "#00838f"}, {"label": "Calidad Packaging", "valor": 9, "color": "#d84315"}, {"label": "ALA Interno", "valor": 7, "color": "#0d381e"}, {"label": "Calidad Confectionary", "valor": 7, "color": "#4a148c"}], "todasAreas": [{"label": "ALA", "valor": 202, "color": "#1f618d"}, {"label": "I+D Brasil", "valor": 101, "color": "#1b5e20"}, {"label": "I+D Bagley", "valor": 72, "color": "#2e7d32"}, {"label": "I+D Confectionary", "valor": 70, "color": "#0288d1"}, {"label": "I+D Chile", "valor": 47, "color": "#7b1fa2"}, {"label": "I+D Alimentos", "valor": 46, "color": "#a04000"}, {"label": "I+D Ingrecor", "valor": 37, "color": "#1e4620"}, {"label": "Logistica Comex", "valor": 21, "color": "#102a43"}, {"label": "Calidad Alimentos", "valor": 18, "color": "#006064"}, {"label": "MKT Confectionary", "valor": 18, "color": "#1a365d"}, {"label": "RT Uruguay", "valor": 13, "color": "#6a1b9a"}, {"label": "I+D México", "valor": 13, "color": "#00838f"}, {"label": "Calidad Packaging", "valor": 9, "color": "#d84315"}, {"label": "ALA Interno", "valor": 7, "color": "#0d381e"}, {"label": "Calidad Confectionary", "valor": 7, "color": "#4a148c"}, {"label": "MKT Ecuador", "valor": 5, "color": "#0277bd"}, {"label": "I+D Cartocor", "valor": 4, "color": "#283593"}, {"label": "Calidad Ingrecor", "valor": 4, "color": "#e65100"}, {"label": "RT Bolivia", "valor": 4, "color": "#388e3c"}, {"label": "OTRAS ÁREAS MKT", "valor": 4, "color": "#00695c"}, {"label": "Sin valor", "valor": 3, "color": "#1565c0"}, {"label": "Com. Inst. y Serv.MKT", "valor": 3, "color": "#558b2f"}, {"label": "I+D Angola", "valor": 2, "color": "#6d4c41"}, {"label": "Sustentabilidad", "valor": 2, "color": "#37474f"}, {"label": "Seg Alimentaria Corporativa", "valor": 2, "color": "#ad1457"}, {"label": "Nvos Negocios Funcionales", "valor": 2, "color": "#455a64"}, {"label": "Calidad México", "valor": 2, "color": "#5d4037"}, {"label": "Calidad Logistica", "valor": 2, "color": "#c2185b"}, {"label": "Brasil Calidad-mahpi", "valor": 2, "color": "#00796b"}, {"label": "MKT ALIMENTOS", "valor": 1, "color": "#ef6c00"}, {"label": "MKT Bagley", "valor": 1, "color": "#bf360c"}, {"label": "Producción Helados", "valor": 1, "color": "#546e7a"}, {"label": "Alimentos MAHPI", "valor": 1, "color": "#3949ab"}, {"label": "Logistica COMEX", "valor": 1, "color": "#00897b"}, {"label": "Legales corporativo", "valor": 1, "color": "#0097a7"}, {"label": "Compras", "valor": 1, "color": "#795548"}, {"label": "MKT Alimentos", "valor": 1, "color": "#4527a0"}, {"label": "MKT Comex", "valor": 1, "color": "#2e7d32"}, {"label": "Chile Packaging", "valor": 1, "color": "#0369a1"}, {"label": "Nutrición", "valor": 1, "color": "#15803d"}, {"label": "Gestión Agrícola", "valor": 1, "color": "#b45309"}], "totalSolicAreas": 734, "tiposTareas": [{"label": "Reunión/Participación de espacios", "valor": 519, "color": "#1a5276"}, {"label": "Revisar Información", "valor": 281, "color": "#196f3d"}, {"label": "Actualizar/modificar documento", "valor": 236, "color": "#d35400"}, {"label": "Estudiar e interpretar la reglamentación", "valor": 147, "color": "#1e8449"}, {"label": "Comunicar Interesados", "valor": 91, "color": "#8e44ad"}, {"label": "Generación de criterios", "valor": 87, "color": "#239b56"}, {"label": "Ejecución de actividad", "valor": 77, "color": "#ba4a00"}, {"label": "Consulta a externos/ solicitud proveedor", "valor": 71, "color": "#145a32"}, {"label": "Estudio de impacto para la Compañía", "valor": 67, "color": "#5b2c6f"}, {"label": "Búsqueda de información asociada al tema", "valor": 59, "color": "#0e6251"}, {"label": "Interconsulta a otras áreas", "valor": 45, "color": "#2980b9"}, {"label": "Pago", "valor": 44, "color": "#e67e22"}, {"label": "Capacitación", "valor": 41, "color": "#27ae60"}, {"label": "Búsqueda de reglamentación", "valor": 38, "color": "#21618c"}, {"label": "Reclamos/SNC/Felicitaciones", "valor": 15, "color": "#6c3483"}, {"label": "Elevar posición a sectores externos", "valor": 15, "color": "#117864"}, {"label": "Creación de documento", "valor": 13, "color": "#935116"}, {"label": "Traducción de reglamentación", "valor": 2, "color": "#2e4053"}], "totalTareasTipos": 1848}};
+
 // Datos históricos 3 años atrás (2023, 2024, 2025) por trimestre + DATO FINAL destacado
 const historicoProcesosTrimestral = {
   difusion: {
@@ -952,6 +955,259 @@ function actualizarBotonVolverKpis() {
   }
 }
 
+function actualizarKPISolicAcum() {
+  const mesCorte = getMesCorte();
+  const sel = document.getElementById('select-anio-solic-acum');
+  const anio = sel ? sel.value : '2026';
+  const valEl = document.getElementById('kpi-solic-acum');
+  const subEl = document.getElementById('kpi-solic-acum-sub');
+
+  if (anio === '2026') {
+    let ing = 0, sol = 0, sla = 0;
+    for (let i = 0; i <= mesCorte; i++) {
+      ing += dataPorMes[i].solicIng;
+      sol += dataPorMes[i].solicSol;
+      sla += dataPorMes[i].solicSla;
+    }
+    valEl.textContent = ing;
+    subEl.textContent = `${sol} Finalizadas (${sla} a tiempo)`;
+  } else {
+    const h = historicoInformesAnuales[anio].solic;
+    valEl.textContent = h.ing;
+    subEl.textContent = `${h.sol} Finalizadas (${h.sla} a tiempo) — Final ${anio}`;
+  }
+}
+
+function actualizarKPITareasAcum() {
+  const mesCorte = getMesCorte();
+  const sel = document.getElementById('select-anio-tareas-acum');
+  const anio = sel ? sel.value : '2026';
+  const valEl = document.getElementById('kpi-tareas-acum');
+  const subEl = document.getElementById('kpi-tareas-acum-sub');
+
+  if (anio === '2026') {
+    let ing = 0, fin = 0, on = 0;
+    for (let i = 0; i <= mesCorte; i++) {
+      ing += dataPorMes[i].tareasIng;
+      fin += dataPorMes[i].tareasFin;
+      on += dataPorMes[i].tareasOntime;
+    }
+    valEl.textContent = ing;
+    subEl.textContent = `${fin} Finalizadas (${on} a tiempo)`;
+  } else {
+    const h = historicoInformesAnuales[anio].tareas;
+    valEl.textContent = h.ing;
+    subEl.textContent = `${h.fin} Finalizadas (${h.ontime} a tiempo) — Final ${anio}`;
+  }
+}
+
+function actualizarInfullProceso() {
+  const sel = document.getElementById('select-anio-infull-proc');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-infull');
+
+  if (anio === '2026') {
+    const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
+    const labelPeriodo = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    chartInfull.data.datasets[1].data = d.infullProc;
+    if (tagEl) tagEl.textContent = labelPeriodo;
+  } else {
+    chartInfull.data.datasets[1].data = historicoInformesAnuales[anio].infullProc;
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+  chartInfull.update();
+}
+
+function actualizarOntimeProceso() {
+  const sel = document.getElementById('select-anio-ontime-proc');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-ontime');
+
+  if (anio === '2026') {
+    const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
+    const labelPeriodo = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    chartOntime.data.datasets[1].data = d.ontimeProc;
+    if (tagEl) tagEl.textContent = labelPeriodo;
+  } else {
+    chartOntime.data.datasets[1].data = historicoInformesAnuales[anio].ontimeProc;
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+  chartOntime.update();
+}
+
+function actualizarHorasRegistradas() {
+  const sel = document.getElementById('select-anio-horas-reg');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-horas-reg');
+  const mesCorte = getMesCorte();
+  const canvas = document.getElementById('chartHorasRegistradas');
+  if (!canvas) return;
+
+  if (chartHorasReg) {
+    chartHorasReg.destroy();
+  }
+
+  if (anio === '2026') {
+    chartHorasReg = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: nombresMesesAbrev,
+        datasets: [{
+          label: '% Horas Registradas',
+          data: historicoHorasReg.map((val, idx) => (idx <= mesCorte ? val : null)),
+          borderColor: '#16a34a',
+          backgroundColor: 'rgba(22, 163, 74, 0.10)',
+          borderWidth: 2.5,
+          fill: true,
+          tension: 0.3,
+          pointRadius: ctx => (ctx.dataIndex === currentSelectedMonth && ctx.raw !== null ? 7 : 4),
+          pointBackgroundColor: ctx => (ctx.dataIndex === currentSelectedMonth ? '#fff' : '#16a34a')
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { min: 40, max: 130, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+    if (tagEl) tagEl.textContent = `Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`;
+  } else {
+    const valFinal = historicoInformesAnuales[anio].horasReg;
+    chartHorasReg = new Chart(canvas, {
+      type: 'bar',
+      plugins: [pluginValoresEnBarras],
+      data: {
+        labels: [`Cierre Final ${anio}`],
+        datasets: [{
+          label: `% Horas Registradas (${anio})`,
+          data: [valFinal],
+          backgroundColor: 'rgba(22, 163, 74, 0.55)',
+          borderColor: '#16a34a',
+          borderWidth: 1.5,
+          borderRadius: 6,
+          barPercentage: 0.45
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 24 } },
+        scales: {
+          y: { min: 0, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0,0,0,0.05)' } },
+          x: { grid: { display: false } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+    if (tagEl) tagEl.textContent = `Final ${anio}: ${valFinal}%`;
+  }
+}
+
+function actualizarAreasClientes() {
+  const sel = document.getElementById('select-anio-areas');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-areas');
+
+  if (anio === '2026') {
+    const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
+    const labelPeriodo = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    chartAreas.data.labels = d.areasLabels;
+    chartAreas.data.datasets[0].data = d.areasSolic;
+    if (tagEl) tagEl.textContent = labelPeriodo;
+  } else {
+    chartAreas.data.labels = areasClientesAcumData.labels;
+    chartAreas.data.datasets[0].data = historicoInformesAnuales[anio].areasSolic;
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+  chartAreas.update();
+}
+
+function actualizarAreasClientesAcum() {
+  const sel = document.getElementById('select-anio-areas-acum');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-areas-acum');
+
+  if (anio === '2026') {
+    chartAreasAcum.data.labels = areasClientesAcumData.labels;
+    chartAreasAcum.data.datasets[0].data = areasClientesAcumData.solic;
+    if (tagEl) tagEl.textContent = 'Ene - Nov 2026';
+  } else {
+    chartAreasAcum.data.labels = areasClientesAcumData.labels;
+    chartAreasAcum.data.datasets[0].data = historicoInformesAnuales[anio].areasSolic;
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+  chartAreasAcum.update();
+}
+
+function actualizarTreemapSolic() {
+  const sel = document.getElementById('select-anio-tm-solic');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-treemap-solic');
+
+  if (anio === '2026') {
+    const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
+    const labelPeriodo = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    const factorSolic = d.solicIng > 0 ? (d.solicIng / 58) : 0;
+    renderTreemap('treemap-solic-container', treemapSolicData, factorSolic);
+    if (tagEl) tagEl.textContent = labelPeriodo;
+  } else {
+    renderTreemap('treemap-solic-container', historicoInformesAnuales[anio].topAreas, 1);
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+}
+
+function actualizarTreemapTareas() {
+  const sel = document.getElementById('select-anio-tm-tareas');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-treemap-tareas');
+
+  if (anio === '2026') {
+    const labelPeriodo = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    let tareasItems = [];
+    if (modoFiltro === 'mes') {
+      tareasItems = treemapTareasPorMes[currentSelectedMonth] || [];
+    } else {
+      const mesesTrim = currentSelectedQuarter === 'Q1' ? [0,1,2] :
+                        currentSelectedQuarter === 'Q2' ? [3,4,5] :
+                        currentSelectedQuarter === 'Q3' ? [6,7,8] : [9,10,11];
+      const mapaTareas = {};
+      mesesTrim.forEach(idx => {
+        (treemapTareasPorMes[idx] || []).forEach(it => {
+          if (!mapaTareas[it.label]) mapaTareas[it.label] = { label: it.label, valor: 0, color: it.color };
+          mapaTareas[it.label].valor += it.valor;
+        });
+      });
+      tareasItems = Object.values(mapaTareas).sort((a, b) => b.valor - a.valor);
+    }
+    renderTreemap('treemap-tareas-container', tareasItems, 1);
+    if (tagEl) tagEl.textContent = labelPeriodo;
+  } else {
+    renderTreemap('treemap-tareas-container', historicoInformesAnuales[anio].tiposTareas, 1);
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+}
+
+function actualizarTreemapTodasAreas() {
+  const sel = document.getElementById('select-anio-tm-todas');
+  const anio = sel ? sel.value : '2026';
+  const tagEl = document.getElementById('tag-tm-todas');
+  const titleEl = document.getElementById('title-tm-todas-areas');
+
+  if (anio === '2026') {
+    renderTreemap('treemap-todas-areas-acum', treemapTodasAreasAcum, 1);
+    if (tagEl) tagEl.textContent = 'Ene - Nov 2026';
+    if (titleEl) titleEl.textContent = 'Solicitudes por Área — Acumulado Todas las Áreas (778 Total)';
+  } else {
+    const h = historicoInformesAnuales[anio];
+    renderTreemap('treemap-todas-areas-acum', h.todasAreas, 1);
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+    if (titleEl) titleEl.textContent = `Solicitudes por Área — Acumulado Todas las Áreas (${h.totalSolicAreas} Total)`;
+  }
+}
+
 function actualizarDashboard() {
   const mesCorte = getMesCorte();
   let d, labelPeriodo;
@@ -990,11 +1246,8 @@ function actualizarDashboard() {
   document.getElementById('kpi-tareas').textContent = d.tareasIng;
   document.getElementById('kpi-tareas-sub').textContent = `${d.tareasFin} Finalizadas (${d.tareasOntime} a tiempo)`;
 
-  document.getElementById('kpi-solic-acum').textContent = acumSolicIng;
-  document.getElementById('kpi-solic-acum-sub').textContent = `${acumSolicSol} Finalizadas (${acumSolicSla} a tiempo)`;
-
-  document.getElementById('kpi-tareas-acum').textContent = acumTareasIng;
-  document.getElementById('kpi-tareas-acum-sub').textContent = `${acumTareasFin} Finalizadas (${acumTareasOn} a tiempo)`;
+  actualizarKPISolicAcum();
+  actualizarKPITareasAcum();
 
   const pctSncVenc = acumSolicIng > 0 ? ((d.sncVenc / acumSolicIng) * 100).toFixed(1) : '0.0';
   document.getElementById('kpi-snc').innerHTML = `${d.sncVenc} <span class="kpi-pct">(${pctSncVenc}%)</span>`;
@@ -1030,51 +1283,16 @@ function actualizarDashboard() {
   // 5. Mapa
   actualizarCapaMapa();
 
-  // 6. Gráficos Secundarios
-  ['tag-infull', 'tag-ontime', 'tag-areas', 'tag-treemap-solic', 'tag-treemap-tareas'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = labelPeriodo;
-  });
-  document.getElementById('tag-horas-reg').textContent = rangoTexto;
-
-  chartInfull.data.datasets[1].data = d.infullProc;
-  chartInfull.update();
-
-  chartOntime.data.datasets[1].data = d.ontimeProc;
-  chartOntime.update();
-
+  // 6. Gráficos Secundarios (cada uno respeta su filtro de año)
+  actualizarInfullProceso();
+  actualizarOntimeProceso();
   actualizarHorasProceso();
-
-  // % Horas Registradas: Evolución mensual (NO acumulado)
-  chartHorasReg.data.datasets[0].data = historicoHorasReg.map((val, idx) => (idx <= mesCorte ? val : null));
-  chartHorasReg.update();
-
-  // Áreas Clientes: solo % Solicitudes Recibidas
-  chartAreas.data.labels = d.areasLabels;
-  chartAreas.data.datasets[0].data = d.areasSolic;
-  chartAreas.update();
-
-  const factorSolic = d.solicIng > 0 ? (d.solicIng / 58) : 0;
-  renderTreemap('treemap-solic-container', treemapSolicData, factorSolic);
-
-  // Tipo de Tareas real desde TAREAS -BI (incluye las 58 tareas ingresadas en 2025 resueltas en 2026)
-  let tareasItems = [];
-  if (modoFiltro === 'mes') {
-    tareasItems = treemapTareasPorMes[currentSelectedMonth] || [];
-  } else {
-    const mesesTrim = currentSelectedQuarter === 'Q1' ? [0,1,2] :
-                      currentSelectedQuarter === 'Q2' ? [3,4,5] :
-                      currentSelectedQuarter === 'Q3' ? [6,7,8] : [9,10,11];
-    const mapaTareas = {};
-    mesesTrim.forEach(idx => {
-      (treemapTareasPorMes[idx] || []).forEach(it => {
-        if (!mapaTareas[it.label]) mapaTareas[it.label] = { label: it.label, valor: 0, color: it.color };
-        mapaTareas[it.label].valor += it.valor;
-      });
-    });
-    tareasItems = Object.values(mapaTareas).sort((a, b) => b.valor - a.valor);
-  }
-  renderTreemap('treemap-tareas-container', tareasItems, 1);
+  actualizarHorasRegistradas();
+  actualizarAreasClientes();
+  actualizarAreasClientesAcum();
+  actualizarTreemapSolic();
+  actualizarTreemapTareas();
+  actualizarTreemapTodasAreas();
 }
 
 // =========================================================================
@@ -1171,9 +1389,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const selHorasProc = document.getElementById('select-anio-horas-proc');
-  if (selHorasProc) {
-    selHorasProc.addEventListener('change', actualizarHorasProceso);
-  }
+  if (selHorasProc) selHorasProc.addEventListener('change', actualizarHorasProceso);
+
+  const nuevosSelectores = [
+    ['select-anio-solic-acum', actualizarKPISolicAcum],
+    ['select-anio-tareas-acum', actualizarKPITareasAcum],
+    ['select-anio-infull-proc', actualizarInfullProceso],
+    ['select-anio-ontime-proc', actualizarOntimeProceso],
+    ['select-anio-horas-reg', actualizarHorasRegistradas],
+    ['select-anio-areas', actualizarAreasClientes],
+    ['select-anio-areas-acum', actualizarAreasClientesAcum],
+    ['select-anio-tm-solic', actualizarTreemapSolic],
+    ['select-anio-tm-tareas', actualizarTreemapTareas],
+    ['select-anio-tm-todas', actualizarTreemapTodasAreas]
+  ];
+  nuevosSelectores.forEach(([id, fn]) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', fn);
+  });
 
   const btnVolverKpis = document.getElementById('btn-volver-kpis');
   if (btnVolverKpis) {

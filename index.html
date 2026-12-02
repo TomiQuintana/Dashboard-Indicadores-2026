@@ -115,16 +115,34 @@
             <span class="kpi-sub" id="kpi-tareas-sub">162 Finalizadas (159 a tiempo)</span>
           </div>
 
-          <!-- 3. Acumulado Solicitudes -->
-          <div class="kpi-card highlight">
-            <span class="kpi-label">Acumulado Solicitudes</span>
+          <!-- 3. Acumulado Solicitudes (con filtro de años anteriores) -->
+          <div class="kpi-card highlight kpi-card-filter">
+            <div class="kpi-header-inline">
+              <span class="kpi-label">Acumulado Solicitudes</span>
+              <select id="select-anio-solic-acum" class="mini-select" aria-label="Año Acumulado Solicitudes">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
             <div class="kpi-val" id="kpi-solic-acum">773</div>
             <span class="kpi-sub" id="kpi-solic-acum-sub">710 Finalizadas (654 a tiempo)</span>
           </div>
 
-          <!-- 4. Acumulado Tareas -->
-          <div class="kpi-card highlight">
-            <span class="kpi-label">Acumulado Tareas</span>
+          <!-- 4. Acumulado Tareas (con filtro de años anteriores) -->
+          <div class="kpi-card highlight kpi-card-filter">
+            <div class="kpi-header-inline">
+              <span class="kpi-label">Acumulado Tareas</span>
+              <select id="select-anio-tareas-acum" class="mini-select" aria-label="Año Acumulado Tareas">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
             <div class="kpi-val" id="kpi-tareas-acum">2416</div>
             <span class="kpi-sub" id="kpi-tareas-acum-sub">2394 Finalizadas (2309 a tiempo)</span>
           </div>
@@ -296,30 +314,8 @@
 
         </section>
 
-        <!-- Fila SNC (Período vs Acumulado) y Tiempos de Respuesta Asesoramiento -->
+        <!-- Fila Tiempos de Respuesta Asesoramiento -->
         <section class="grid-2-cols">
-
-          <!-- SNC del Período -->
-          <div class="chart-card">
-            <div class="card-header">
-              <h3 id="title-snc-mes">Solicitudes — SNC del Período</h3>
-              <span class="tag" id="tag-snc-mes">Noviembre</span>
-            </div>
-            <div class="chart-wrapper">
-              <canvas id="chartSNCMes"></canvas>
-            </div>
-          </div>
-
-          <!-- SNC Acumulado -->
-          <div class="chart-card">
-            <div class="card-header">
-              <h3 id="title-snc-acum">Solicitudes — SNC Acumulado</h3>
-              <span class="tag" id="tag-snc-acum">Ene - Nov 2026</span>
-            </div>
-            <div class="chart-wrapper">
-              <canvas id="chartSNCAcum"></canvas>
-            </div>
-          </div>
 
           <!-- Tiempo Promedio Respuesta Asesoramiento (con filtro por año) -->
           <div class="chart-card">
@@ -405,29 +401,47 @@
 
         <section class="dashboard-main-grid">
 
-          <!-- 1. INFULL por Proceso -->
+          <!-- 1. INFULL por Proceso (con filtro años anteriores) -->
           <div class="chart-card col-span-1">
             <div class="card-header">
               <h3 id="title-infull-proc">Solicitudes - INFULL Real vs Meta</h3>
-              <span class="tag" id="tag-infull">Noviembre</span>
+              <div class="card-controls">
+                <select id="select-anio-infull-proc" class="mini-select" aria-label="Año INFULL por Proceso">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-infull">Noviembre</span>
+              </div>
             </div>
             <div class="chart-wrapper">
               <canvas id="chartInfullProceso"></canvas>
             </div>
           </div>
 
-          <!-- 2. ONTIME por Proceso -->
+          <!-- 2. ONTIME por Proceso (con filtro años anteriores) -->
           <div class="chart-card col-span-1">
             <div class="card-header">
               <h3 id="title-ontime-proc">Solicitudes - ONTIME Real vs Meta</h3>
-              <span class="tag" id="tag-ontime">Noviembre</span>
+              <div class="card-controls">
+                <select id="select-anio-ontime-proc" class="mini-select" aria-label="Año ONTIME por Proceso">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-ontime">Noviembre</span>
+              </div>
             </div>
             <div class="chart-wrapper">
               <canvas id="chartOntimeProceso"></canvas>
             </div>
           </div>
 
-          <!-- 3. Tiempo Dedicado por Proceso (con filtro años anteriores) -->
+          <!-- 3. Tiempo Dedicado por Proceso (ya tenía filtro años anteriores) -->
           <div class="chart-card col-span-1">
             <div class="card-header">
               <h3 id="title-horas-proc">Tiempo Dedicado por Proceso (Hs)</h3>
@@ -448,33 +462,59 @@
             </div>
           </div>
 
-          <!-- 4. % Horas Registradas (Evolución Mensual) -->
+          <!-- 4. % Horas Registradas (Evolución Mensual + filtro años anteriores) -->
           <div class="chart-card col-span-1">
             <div class="card-header">
-              <h3>% Horas Registradas (Evolución Mensual)</h3>
-              <span class="tag" id="tag-horas-reg">Ene - Nov 2026</span>
+              <h3 id="title-horas-reg">% Horas Registradas</h3>
+              <div class="card-controls">
+                <select id="select-anio-horas-reg" class="mini-select" aria-label="Año % Horas Registradas">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <span class="tag" id="tag-horas-reg">Ene - Nov 2026</span>
+              </div>
             </div>
             <div class="chart-wrapper">
               <canvas id="chartHorasRegistradas"></canvas>
             </div>
           </div>
 
-          <!-- 5. Áreas Clientes (Período — solo % Solicitudes) -->
+          <!-- 5. Áreas Clientes (Período — solo % Solicitudes + filtro años anteriores) -->
           <div class="chart-card col-span-1">
             <div class="card-header">
               <h3 id="title-areas">Áreas Clientes: % Solicitudes</h3>
-              <span class="tag" id="tag-areas">Noviembre</span>
+              <div class="card-controls">
+                <select id="select-anio-areas" class="mini-select" aria-label="Año Áreas Clientes">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-areas">Noviembre</span>
+              </div>
             </div>
             <div class="chart-wrapper">
               <canvas id="chartAreasClientes"></canvas>
             </div>
           </div>
 
-          <!-- 6. Áreas Clientes Acumulado Ene - Nov (solo % Solicitudes) -->
+          <!-- 6. Áreas Clientes Acumulado (solo % Solicitudes + filtro años anteriores) -->
           <div class="chart-card col-span-1">
             <div class="card-header">
-              <h3>Áreas Clientes: % Solicitudes (Acum.)</h3>
-              <span class="tag">Ene - Nov 2026</span>
+              <h3 id="title-areas-acum">Áreas Clientes: % Solicitudes (Acum.)</h3>
+              <div class="card-controls">
+                <select id="select-anio-areas-acum" class="mini-select" aria-label="Año Áreas Clientes Acumulado">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-areas-acum">Ene - Nov 2026</span>
+              </div>
             </div>
             <div class="chart-wrapper">
               <canvas id="chartAreasClientesAcum"></canvas>
@@ -483,12 +523,48 @@
 
         </section>
 
-        <!-- Treemaps del Período -->
+        <!-- Fila SNC (Período vs Acumulado — movidos desde Principales, sin filtro de años anteriores) -->
+        <section class="grid-2-cols">
+
+          <!-- SNC del Período -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3 id="title-snc-mes">Solicitudes — SNC del Período</h3>
+              <span class="tag" id="tag-snc-mes">Noviembre</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartSNCMes"></canvas>
+            </div>
+          </div>
+
+          <!-- SNC Acumulado -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3 id="title-snc-acum">Solicitudes — SNC Acumulado</h3>
+              <span class="tag" id="tag-snc-acum">Ene - Nov 2026</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartSNCAcum"></canvas>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Treemaps: Solicitudes por Área y Tipo de Tareas (con filtro años anteriores) -->
         <section class="grid-2-cols">
           <div class="chart-card card-treemap">
             <div class="card-header">
               <h3 id="title-treemap-solic">Solicitudes por Área</h3>
-              <span class="tag" id="tag-treemap-solic">Noviembre</span>
+              <div class="card-controls">
+                <select id="select-anio-tm-solic" class="mini-select" aria-label="Año Solicitudes por Área">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-treemap-solic">Noviembre</span>
+              </div>
             </div>
             <div class="treemap-container" id="treemap-solic-container"></div>
           </div>
@@ -496,18 +572,36 @@
           <div class="chart-card card-treemap">
             <div class="card-header">
               <h3 id="title-treemap-tareas">Tipo de Tareas</h3>
-              <span class="tag" id="tag-treemap-tareas">Noviembre</span>
+              <div class="card-controls">
+                <select id="select-anio-tm-tareas" class="mini-select" aria-label="Año Tipo de Tareas">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-treemap-tareas">Noviembre</span>
+              </div>
             </div>
             <div class="treemap-container" id="treemap-tareas-container"></div>
           </div>
         </section>
 
-        <!-- Solicitudes Acumuladas por Área (Todas las Áreas Ene - Nov) -->
+        <!-- Solicitudes Acumuladas por Área (Todas las Áreas + filtro años anteriores) -->
         <section class="full-width-section">
           <div class="chart-card">
             <div class="card-header">
-              <h3>Solicitudes por Área — Acumulado Todas las Áreas (778 Total)</h3>
-              <span class="tag">Ene - Nov 2026</span>
+              <h3 id="title-tm-todas-areas">Solicitudes por Área — Acumulado Todas las Áreas (778 Total)</h3>
+              <div class="card-controls">
+                <select id="select-anio-tm-todas" class="mini-select" aria-label="Año Todas las Áreas">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+                <span class="tag" id="tag-tm-todas">Ene - Nov 2026</span>
+              </div>
             </div>
             <div class="treemap-container treemap-full" id="treemap-todas-areas-acum"></div>
           </div>
@@ -520,8 +614,8 @@
   </div>
 
     <!-- Botón flotante para volver a ver los KPIs principales -->
-  <button type="button" id="btn-volver-kpis" class="btn-volver-kpis" aria-label="Volver a ver datos principalesS">
-    &#8593; Volver a ver datos principales
+  <button type="button" id="btn-volver-kpis" class="btn-volver-kpis" aria-label="Volver a ver esos datos">
+    &#8593; Volver a ver esos datos
   </button>
 
   <script src="app.js"></script>

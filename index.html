@@ -99,7 +99,7 @@
       <div id="tab-principales" class="tab-panel active">
 
         <!-- Tarjetas KPI Principales (8 tarjetas) -->
-        <section class="kpi-grid kpi-grid-main kpi-sticky-bar" id="kpi-sticky-bar">
+        <section class="kpi-grid kpi-grid-main" id="seccion-kpis-principales">
 
           <!-- 1. Solicitudes Ingresadas (Período) -->
           <div class="kpi-card">
@@ -143,40 +143,62 @@
             <span class="kpi-sub" id="kpi-abiertas-sub">Vencidas: 5 | En término: 50</span>
           </div>
 
-          <!-- 7. Reclamos del Año (con filtro años anteriores) -->
-          <div class="kpi-card kpi-card-filter">
-            <div class="kpi-header-inline">
-              <span class="kpi-label">Reclamos del Año</span>
-              <select id="select-anio-reclamos" class="mini-select" aria-label="Año Reclamos">
-                <option value="2026" selected>2026</option>
-                <option value="2025">2025</option>
-                <option value="2024">2024</option>
-                <option value="2023">2023</option>
-                <option value="2022">2022</option>
-                <option value="2021">2021</option>
-                <option value="2020">2020</option>
-                <option value="2019">2019</option>
-              </select>
-            </div>
-            <div class="kpi-val" id="kpi-reclamos">0</div>
-            <span class="kpi-sub" id="kpi-reclamos-sub">Acumulado 2026 (0.00%)</span>
-          </div>
+          <!-- Grupo de 3 tarjetas compactas ocupando exactamente el ancho de 2 columnas -->
+          <div class="kpi-trio-group">
 
-          <!-- 8. Felicitaciones del Año (con filtro años anteriores) -->
-          <div class="kpi-card success kpi-card-filter">
-            <div class="kpi-header-inline">
-              <span class="kpi-label">Felicitaciones del Año</span>
-              <select id="select-anio-felicitaciones" class="mini-select" aria-label="Año Felicitaciones">
-                <option value="2026" selected>2026</option>
-                <option value="2025">2025</option>
-                <option value="2024">2024</option>
-                <option value="2023">2023</option>
-                <option value="2022">2022</option>
-                <option value="2021">2021</option>
-              </select>
+            <!-- 7. Reclamos del Año (con filtro años anteriores) -->
+            <div class="kpi-card kpi-card-filter kpi-card-compact" id="card-reclamos">
+              <div class="kpi-header-inline">
+                <span class="kpi-label">Reclamos del Año</span>
+                <select id="select-anio-reclamos" class="mini-select" aria-label="Año Reclamos">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                  <option value="2019">2019</option>
+                </select>
+              </div>
+              <div class="kpi-val" id="kpi-reclamos">0</div>
+              <span class="kpi-sub" id="kpi-reclamos-sub">Acumulado Ene - Nov 2026</span>
             </div>
-            <div class="kpi-val" id="kpi-felicitaciones">9</div>
-            <span class="kpi-sub pos" id="kpi-felicitaciones-sub">Acumulado Ene - Nov 2026</span>
+
+            <!-- 8. Felicitaciones del Año (con filtro años anteriores) -->
+            <div class="kpi-card success kpi-card-filter kpi-card-compact" id="card-felicitaciones">
+              <div class="kpi-header-inline">
+                <span class="kpi-label">Felicitaciones del Año</span>
+                <select id="select-anio-felicitaciones" class="mini-select" aria-label="Año Felicitaciones">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                </select>
+              </div>
+              <div class="kpi-val" id="kpi-felicitaciones">13</div>
+              <span class="kpi-sub pos" id="kpi-felicitaciones-sub">Acumulado Ene - Nov 2026</span>
+            </div>
+
+            <!-- 9. SNC del Año (Clasificación TAREAS -BI, independiente del KPI SNC Vencido) -->
+            <div class="kpi-card kpi-card-filter kpi-card-compact" id="card-snc-anio">
+              <div class="kpi-header-inline">
+                <span class="kpi-label">SNC del Año</span>
+                <select id="select-anio-snc-anio" class="mini-select" aria-label="Año SNC">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                </select>
+              </div>
+              <div class="kpi-val" id="kpi-snc-anio">1</div>
+              <span class="kpi-sub" id="kpi-snc-anio-sub">Acumulado Ene - Nov 2026</span>
+            </div>
+
           </div>
 
         </section>
@@ -491,6 +513,11 @@
     </main>
 
   </div>
+
+    <!-- Botón flotante para volver a ver los KPIs principales -->
+  <button type="button" id="btn-volver-kpis" class="btn-volver-kpis" aria-label="Volver a ver esos datos">
+    &#8593; Volver a ver esos datos
+  </button>
 
   <script src="app.js"></script>
 </body>

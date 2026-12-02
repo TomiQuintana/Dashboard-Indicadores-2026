@@ -722,35 +722,92 @@ body {
   margin-right: 4px;
 }
 
+/* =========================================================================
+   BOTÓN FLOTANTE PARA VOLVER A VER LOS DATOS PRINCIPALES
+   ========================================================================= */
+.btn-volver-kpis {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  z-index: 1100;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.2s ease;
+}
+
+.btn-volver-kpis.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.btn-volver-kpis:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.45);
+}
+
+.btn-volver-kpis:active {
+  transform: translateY(0);
+}
+
 
 /* =========================================================================
-   KPIs PRINCIPALES FIJOS AL HACER SCROLL (STICKY DEBAJO DEL HEADER)
+   GRUPO TRÍO: RECLAMOS, FELICITACIONES Y SNC DEL AÑO EN EL ESPACIO DE 2 COLS
    ========================================================================= */
-.kpi-sticky-bar {
-  position: sticky;
-  top: var(--topbar-offset, 212px);
-  z-index: 900;
-  background-color: rgba(241, 245, 249, 0.92);
-  backdrop-filter: blur(10px);
-  padding: 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(203, 213, 225, 0.8);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+.kpi-trio-group {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-bottom: 24px;
 }
 
-.kpi-sticky-bar .kpi-card {
-  padding: 12px 14px;
+.kpi-card-compact {
+  padding: 14px 12px;
+  justify-content: space-between;
 }
 
-.kpi-sticky-bar .kpi-val {
-  font-size: 1.55rem;
-  margin: 4px 0 2px;
+.kpi-card-compact .kpi-header-inline {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-@media (max-width: 1100px) {
-  .kpi-sticky-bar {
-    position: static;
+.kpi-card-compact .kpi-label {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.kpi-card-compact .kpi-val {
+  font-size: 1.65rem;
+  margin: 6px 0 4px;
+}
+
+.kpi-card-compact .kpi-sub {
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 1200px) {
+  .kpi-trio-group {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-trio-group {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
   }
 }

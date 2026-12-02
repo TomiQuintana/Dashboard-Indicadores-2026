@@ -727,7 +727,7 @@ body {
    ========================================================================= */
 .btn-volver-kpis {
   position: fixed;
-  bottom: 24px;
+  bottom: 80px;
   right: 28px;
   z-index: 1100;
   background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));

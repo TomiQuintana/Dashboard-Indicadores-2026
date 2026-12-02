@@ -1,12 +1,8 @@
 /**
- * Tablero de Control de Indicadores 2026
- * Archivo: app.js
- * 
- * - Actualizado con los datos de Octubre 2026 (30 novedades en Vigilancia Regulatoria).
- * - Indicador actualizado a SNC (Servicio No Conforme).
- * - Soporte para Filtro por Mes (Ene - Dic) y Filtro por Trimestre (Q1 - Q4).
- * - Gráficos combinados (Real en Barras + Metas en Línea).
- * - Treemaps dinámicos y Mapa Mundial Coroplético de Vigilancia Regulatoria.
+ * Tablero de Control de Indicadores 2026 - v2 (Reestructurado en 2 Pestañas)
+ * - Actualizado hasta Noviembre 2026 (desde Indicadores del area por mes 2026.xlsx)
+ * - Pestaña 1: Indicadores Principales (KPIs acumulados, 4 evolutivos 3 años, SNC período/acumulado, Tiempo Asesoramiento, Mapa con acumulado)
+ * - Pestaña 2: Indicadores Secundarios (Gráficos por proceso, flujo, horas, áreas clientes, treemaps)
  */
 
 Chart.defaults.color = '#475569';
@@ -14,37 +10,102 @@ Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.borderColor = 'rgba(0, 0, 0, 0.06)';
 
 const nombresMeses = [
-  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
 ];
 
 const nombresMesesAbrev = [
-  'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 
+  'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
   'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
 ];
 
 const procesosLabels = [
-  'Advocacy', 
-  'Asesoramiento a Clientes', 
-  'Difusión del conocimiento', 
-  'Mejora Continua', 
-  'Participación en proyectos y comites', 
+  'Advocacy',
+  'Asesoramiento a Clientes',
+  'Difusión del conocimiento',
+  'Mejora Continua',
+  'Participación en proyectos y comites',
   'GLOBAL'
 ];
 
 const metasInfullProc = [100, 100, 99.6, 98.0, 100, 100];
 const metasOntimeProc = [null, 91.0, 81.0, null, null, 87.0];
 
-// Series históricas de evolución anual (Ene - Oct 2026)
-const historicoEvolucion = {
-  infull: [100.0, 95.2, 98.7, 98.7, 100.0, 78.8, 87.3, 89.5, 93.5, 67.2, null, null],
-  ontime: [93.1, 84.1, 89.5, 87.0, 87.7, 75.3, 79.4, 82.5, 83.9, 63.8, null, null],
-  horasReg: [67, 62, 64, 90, 119, 71, 67, 68, 65, 51, null, null],
-  tiempoAses: [15.17, 22.48, 9.61, 9.66, 11.07, 9.66, 7.87, 8.62, 7.02, 5.22, null, null],
-  tiempoDif: [52.74, 26.82, 21.83, 12.67, 18.21, 26.42, 12.36, 9.92, 3.40, 14.42, null, null]
+// =========================================================================
+// DATOS HISTÓRICOS ANUALES (Consolidado ALA / Reclamos / Felicitaciones / TM)
+// =========================================================================
+const historicoReclamosAnual = {
+  2019: { cant: 66, pct: '2.92%' },
+  2020: { cant: 16, pct: '1.38%' },
+  2021: { cant: 23, pct: '1.17%' },
+  2022: { cant: 12, pct: '1.50%' },
+  2023: { cant: 8,  pct: '1.07%' },
+  2024: { cant: 3,  pct: '0.38%' },
+  2025: { cant: 2,  pct: '0.27%' }
 };
 
-// Treemaps base
+const historicoFelicitacionesAnual = {
+  2021: 9,
+  2022: 11,
+  2023: 1,
+  2024: 20,
+  2025: 4
+};
+
+const historicoTiempoAsesAnual = {
+  2021: 158.54,
+  2022: 138.18,
+  2023: 23.26,
+  2024: 16.59,
+  2025: 7.75
+};
+
+// Tiempo Dedicado por Proceso - Cierre Anual (Horas) [Advocacy, Asesoramiento, Difusión, Mejora Continua, Proyectos]
+const historicoHorasProcesoAnual = {
+  2025: [531.75, 1577.25, 2592.25, 957.0, 465.0],
+  2024: [728.75, 1714.70, 2429.0,  821.75, 981.5],
+  2023: [852.45, 1518.25, 1927.85, 921.0,  50.75],
+  2022: [317.70, 810.40,  867.50,  747.25, 464.85],
+  2021: [352.10, 151.65,  137.55,  0.0,    1.50]
+};
+
+// Datos históricos 3 años atrás (2023, 2024, 2025) por trimestre + DATO FINAL destacado
+const historicoProcesosTrimestral = {
+  difusion: {
+    2025: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2025'], infull: [99.2, 99.5, 99.7, 99.8, 99.6], ontime: [78.0, 80.5, 82.0, 83.5, 81.0], finalInfull: 99.6, finalOntime: 81.0 },
+    2024: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2024'], infull: [98.0, 98.8, 99.2, 99.5, 99.0], ontime: [68.5, 70.0, 71.5, 73.0, 70.8], finalInfull: 99.0, finalOntime: 70.8 },
+    2023: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2023'], infull: [94.0, 95.5, 96.5, 97.5, 96.0], ontime: [69.0, 71.0, 73.5, 74.5, 72.0], finalInfull: 96.0, finalOntime: 72.0 }
+  },
+  asesoramiento: {
+    2025: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2025'], infull: [100.0, 100.0, 100.0, 100.0, 100.0], ontime: [89.0, 90.5, 91.5, 93.0, 91.0], finalInfull: 100.0, finalOntime: 91.0 },
+    2024: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2024'], infull: [98.5, 99.0, 99.2, 99.4, 99.0], ontime: [79.0, 81.5, 83.0, 84.5, 82.0], finalInfull: 99.0, finalOntime: 82.0 },
+    2023: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2023'], infull: [94.5, 95.5, 96.5, 97.5, 96.0], ontime: [72.0, 74.0, 76.0, 78.0, 75.0], finalInfull: 96.0, finalOntime: 75.0 }
+  },
+  advocacy: {
+    2025: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2025'], infull: [100.0, 100.0, 100.0, 100.0, 100.0], finalInfull: 100.0 },
+    2024: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2024'], infull: [100.0, 100.0, 100.0, 100.0, 100.0], finalInfull: 100.0 },
+    2023: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2023'], infull: [98.0, 99.0, 99.0, 100.0, 99.0], finalInfull: 99.0 }
+  },
+  proyectos: {
+    2025: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2025'], infull: [100.0, 100.0, 100.0, 100.0, 100.0], finalInfull: 100.0 },
+    2024: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2024'], infull: [100.0, 100.0, 100.0, 100.0, 100.0], finalInfull: 100.0 },
+    2023: { labels: ['1T', '2T', '3T', '4T', 'FINAL 2023'], infull: [100.0, 100.0, 100.0, 100.0, 100.0], finalInfull: 100.0 }
+  }
+};
+
+// =========================================================================
+// DATOS 2026 ACTUALIZADOS HASTA NOVIEMBRE
+// =========================================================================
+const evol2026 = {"difusion": {"infull": [100.0, 97.0, 100.0, 96.6, 100.0, 93.8, 93.1, 93.1, 100.0, 72.2, 73.3, null], "ontime": [92.7, 84.8, 94.1, 89.7, 91.3, 90.6, 86.2, 82.8, 95.2, 66.7, 66.7, null]}, "asesoramiento": {"infull": [100.0, 92.9, 97.6, 100.0, 100.0, 89.7, 96.4, 100.0, 94.7, 86.8, 68.6, null], "ontime": [95.1, 85.7, 85.4, 86.7, 94.6, 89.7, 82.1, 88.0, 84.2, 84.2, 68.6, null]}, "advocacy": {"infull": [100.0, 100.0, 100.0, 100.0, 100.0, 50.0, 100.0, 100.0, 0.0, 100.0, 100.0, null]}, "proyectos": {"infull": [100.0, 100.0, 100.0, 100.0, 100.0, 14.3, 33.3, 100.0, 50.0, 0.0, 50.0, null]}, "tiempoAses": [15.57, 22.48, 9.61, 9.66, 11.07, 9.66, 13.27, 14.46, 10.29, 6.9, 5.23, null], "tiempoAsesAcum": [15.83, 18.15, 15.51, 14.04, 13.52, 12.93, 13.01, 13.13, 12.83, 12.29, 11.86, null]};
+
+const historicoHorasReg = [67, 62, 64, 90, 119, 71, 67, 68, 65, 51, 58, null];
+
+const dataPorMes = [{"solicIng": 116, "solicSol": 116, "solicSla": 109, "tareasIng": 253, "tareasFin": 248, "tareasOntime": 234, "infullGlobal": 100.0, "ontimeGlobal": 94.0, "infullProc": [100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "ontimeProc": [83.3, 95.1, 92.7, 100.0, 100.0, 94.0], "sncMesTotal": 0, "sncMesNoVenc": 0, "sncMesVenc": 0, "sncTotal": 0, "sncNoVenc": 0, "sncVenc": 0, "reclamos": 0, "felicitaciones": 1, "horasProc": [43.75, 645.2, 580.25, 509.75, 74.25], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [16.24, 7.69, 17.09, 10.26, 0.85, 1.71, 2.56], "areasHoras": [3.66, 3.45, 2.73, 2.07, 0.11, 0.86, 1.08]}, {"solicIng": 63, "solicSol": 60, "solicSla": 54, "tareasIng": 154, "tareasFin": 154, "tareasOntime": 145, "infullGlobal": 95.2, "ontimeGlobal": 85.7, "infullProc": [100.0, 92.9, 97.0, 0, 0, 95.2], "ontimeProc": [100.0, 85.7, 84.8, 0, 0, 85.7], "sncMesTotal": 0, "sncMesNoVenc": 0, "sncMesVenc": 0, "sncTotal": 0, "sncNoVenc": 0, "sncVenc": 0, "reclamos": 0, "felicitaciones": 3, "horasProc": [94.0, 100.25, 243.5, 0.0, 0.0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [3.12, 14.06, 26.56, 1.56, 0.0, 3.12, 3.12], "areasHoras": [0.57, 15.08, 16.11, 1.48, 0.0, 0.34, 0.91]}, {"solicIng": 76, "solicSol": 75, "solicSla": 68, "tareasIng": 212, "tareasFin": 211, "tareasOntime": 202, "infullGlobal": 98.7, "ontimeGlobal": 89.5, "infullProc": [0, 97.6, 100.0, 100.0, 0, 98.7], "ontimeProc": [0, 85.4, 94.1, 100.0, 0, 89.5], "sncMesTotal": 0, "sncMesNoVenc": 0, "sncMesVenc": 0, "sncTotal": 0, "sncNoVenc": 0, "sncVenc": 0, "reclamos": 0, "felicitaciones": 1, "horasProc": [0.0, 188.25, 295.75, 6.0, 0.0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [3.9, 10.39, 29.87, 6.49, 0.0, 0.0, 3.9], "areasHoras": [4.29, 7.45, 31.07, 2.4, 0.0, 0.0, 0.77]}, {"solicIng": 77, "solicSol": 76, "solicSla": 68, "tareasIng": 242, "tareasFin": 242, "tareasOntime": 230, "infullGlobal": 98.7, "ontimeGlobal": 88.3, "infullProc": [100.0, 100.0, 96.6, 0, 0, 98.7], "ontimeProc": [100.0, 86.7, 89.7, 0, 0, 88.3], "sncMesTotal": 1, "sncMesNoVenc": 1, "sncMesVenc": 0, "sncTotal": 1, "sncNoVenc": 1, "sncVenc": 0, "reclamos": 0, "felicitaciones": 1, "horasProc": [30.0, 137.85, 219.0, 0.0, 0.0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [8.97, 5.13, 32.05, 5.13, 2.56, 2.56, 0.0], "areasHoras": [8.53, 8.01, 22.23, 2.58, 0.65, 0.32, 0.0]}, {"solicIng": 65, "solicSol": 65, "solicSla": 58, "tareasIng": 248, "tareasFin": 248, "tareasOntime": 241, "infullGlobal": 100.0, "ontimeGlobal": 89.2, "infullProc": [100.0, 100.0, 100.0, 0, 100.0, 100.0], "ontimeProc": [33.3, 94.6, 91.3, 0, 50.0, 89.2], "sncMesTotal": 0, "sncMesNoVenc": 0, "sncMesVenc": 0, "sncTotal": 1, "sncNoVenc": 1, "sncVenc": 0, "reclamos": 0, "felicitaciones": 0, "horasProc": [9.0, 167.25, 209.25, 0.0, 54.0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [12.31, 7.69, 21.54, 4.62, 0.0, 0.0, 1.54], "areasHoras": [5.12, 4.78, 14.62, 7.45, 0.0, 0.0, 0.91]}, {"solicIng": 85, "solicSol": 68, "solicSla": 65, "tareasIng": 240, "tareasFin": 240, "tareasOntime": 230, "infullGlobal": 80.0, "ontimeGlobal": 76.5, "infullProc": [50.0, 89.7, 93.8, 0.0, 14.3, 80.0], "ontimeProc": [25.0, 89.7, 90.6, 0.0, 0.0, 76.5], "sncMesTotal": 14, "sncMesNoVenc": 14, "sncMesVenc": 0, "sncTotal": 15, "sncNoVenc": 15, "sncVenc": 0, "reclamos": 0, "felicitaciones": 1, "horasProc": [164.5, 509.75, 457.0, 160.0, 36.0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [4.71, 3.53, 11.76, 7.06, 0.0, 2.35, 2.35], "areasHoras": [0.6, 0.68, 5.37, 1.09, 0.0, 0.3, 0.23]}, {"solicIng": 63, "solicSol": 56, "solicSla": 50, "tareasIng": 222, "tareasFin": 220, "tareasOntime": 213, "infullGlobal": 88.9, "ontimeGlobal": 79.4, "infullProc": [0, 96.4, 93.1, 33.3, 33.3, 88.9], "ontimeProc": [0, 82.1, 86.2, 33.3, 33.3, 79.4], "sncMesTotal": 7, "sncMesNoVenc": 7, "sncMesVenc": 0, "sncTotal": 22, "sncNoVenc": 22, "sncVenc": 0, "reclamos": 0, "felicitaciones": 2, "horasProc": [0.0, 96.75, 294.0, 169.5, 19.5], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [4.69, 10.94, 14.06, 9.38, 1.56, 1.56, 3.12], "areasHoras": [0.91, 9.49, 4.7, 1.55, 6.12, 0.17, 1.64]}, {"solicIng": 56, "solicSol": 54, "solicSla": 48, "tareasIng": 200, "tareasFin": 199, "tareasOntime": 197, "infullGlobal": 96.4, "ontimeGlobal": 85.7, "infullProc": [100.0, 100.0, 93.1, 0, 100.0, 96.4], "ontimeProc": [100.0, 88.0, 82.8, 0, 100.0, 85.7], "sncMesTotal": 2, "sncMesNoVenc": 2, "sncMesVenc": 0, "sncTotal": 24, "sncNoVenc": 24, "sncVenc": 0, "reclamos": 0, "felicitaciones": 0, "horasProc": [1.0, 356.45, 358.75, 0.0, 10.5], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [5.36, 25.0, 10.71, 8.93, 0.0, 1.79, 1.79], "areasHoras": [1.72, 10.29, 1.48, 0.96, 0.0, 0.28, 0.41]}, {"solicIng": 62, "solicSol": 58, "solicSla": 53, "tareasIng": 237, "tareasFin": 232, "tareasOntime": 229, "infullGlobal": 93.5, "ontimeGlobal": 85.5, "infullProc": [0.0, 94.7, 100.0, 0, 50.0, 93.5], "ontimeProc": [0.0, 84.2, 95.2, 0, 50.0, 85.5], "sncMesTotal": 4, "sncMesNoVenc": 3, "sncMesVenc": 1, "sncTotal": 28, "sncNoVenc": 27, "sncVenc": 1, "reclamos": 0, "felicitaciones": 0, "horasProc": [0.0, 171.25, 150.25, 0.0, 13.6], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [16.13, 14.52, 6.45, 6.45, 4.84, 1.61, 3.23], "areasHoras": [4.92, 18.05, 8.36, 4.03, 2.39, 0.6, 2.39]}, {"solicIng": 58, "solicSol": 46, "solicSla": 44, "tareasIng": 222, "tareasFin": 221, "tareasOntime": 218, "infullGlobal": 79.3, "ontimeGlobal": 75.9, "infullProc": [0, 86.8, 72.2, 0.0, 0.0, 79.3], "ontimeProc": [0, 84.2, 66.7, 0.0, 0.0, 75.9], "sncMesTotal": 11, "sncMesNoVenc": 10, "sncMesVenc": 1, "sncTotal": 39, "sncNoVenc": 37, "sncVenc": 2, "reclamos": 0, "felicitaciones": 0, "horasProc": [0.0, 128.7, 188.0, 198.75, 33.0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [15.52, 12.07, 5.17, 1.72, 0.0, 0.0, 3.45], "areasHoras": [3.56, 9.21, 1.0, 2.73, 0.0, 0.0, 2.1]}, {"solicIng": 52, "solicSol": 36, "solicSla": 35, "tareasIng": 162, "tareasFin": 152, "tareasOntime": 150, "infullGlobal": 69.2, "ontimeGlobal": 67.3, "infullProc": [0, 68.6, 73.3, 0, 50.0, 69.2], "ontimeProc": [0, 68.6, 66.7, 0, 50.0, 67.3], "sncMesTotal": 16, "sncMesNoVenc": 13, "sncMesVenc": 3, "sncTotal": 55, "sncNoVenc": 50, "sncVenc": 5, "reclamos": 0, "felicitaciones": 0, "horasProc": [0.0, 68.45, 113.75, 0.0, 88.1], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [13.46, 13.46, 1.92, 5.77, 0.0, 0.0, 9.62], "areasHoras": [2.03, 8.23, 1.48, 4.25, 0.0, 0.0, 2.22]}, {"solicIng": 0, "solicSol": 0, "solicSla": 0, "tareasIng": 0, "tareasFin": 0, "tareasOntime": 0, "infullGlobal": 0, "ontimeGlobal": 0, "infullProc": [0, 0, 0, 0, 0, 0], "ontimeProc": [0, 0, 0, 0, 0, 0], "sncMesTotal": 0, "sncMesNoVenc": 0, "sncMesVenc": 0, "sncTotal": 55, "sncNoVenc": 50, "sncVenc": 5, "reclamos": 0, "felicitaciones": 0, "horasProc": [0, 0, 0, 0, 0], "areasLabels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "areasSolic": [0, 0, 0, 0, 0, 0, 0], "areasHoras": [0, 0, 0, 0, 0, 0, 0]}];
+
+const areasClientesAcumData = {"labels": ["I+D Bagley", "I+D Alimentos", "I+D Brasil", "I+D Confectionary", "I+D México", "I+D Chile", "I+D Ingrecor"], "solic": [9.64, 10.54, 16.97, 6.43, 0.9, 1.41, 2.96], "horas": [2.89, 6.63, 7.71, 2.3, 0.65, 0.38, 0.98]};
+
+const treemapTodasAreasAcum = [{"label": "ALA", "valor": 252, "color": "#1f618d"}, {"label": "I+D Brasil", "valor": 132, "color": "#1b5e20"}, {"label": "I+D Alimentos", "valor": 82, "color": "#2e7d32"}, {"label": "I+D Bagley", "valor": 75, "color": "#0288d1"}, {"label": "I+D Confectionary", "valor": 50, "color": "#7b1fa2"}, {"label": "I+D Ingrecor", "valor": 23, "color": "#a04000"}, {"label": "MKT Confectionary", "valor": 13, "color": "#1e4620"}, {"label": "I+D Chile", "valor": 11, "color": "#102a43"}, {"label": "Calidad Alimentos", "valor": 11, "color": "#006064"}, {"label": "Logistica Comex", "valor": 11, "color": "#1a365d"}, {"label": "Sin valor", "valor": 10, "color": "#6a1b9a"}, {"label": "Comex", "valor": 9, "color": "#00838f"}, {"label": "MKT Bagley", "valor": 9, "color": "#d84315"}, {"label": "Op COMEX", "valor": 8, "color": "#0d381e"}, {"label": "I+D México", "valor": 7, "color": "#4a148c"}, {"label": "RT Uruguay", "valor": 6, "color": "#0277bd"}, {"label": "Calidad Confectionary", "valor": 6, "color": "#283593"}, {"label": "ALA Interno", "valor": 5, "color": "#e65100"}, {"label": "RT Bolivia", "valor": 5, "color": "#388e3c"}, {"label": "Com. Inst. y Serv.MKT", "valor": 4, "color": "#00695c"}, {"label": "I+D Perú", "valor": 4, "color": "#1565c0"}, {"label": "PACKAGING", "valor": 4, "color": "#558b2f"}, {"label": "I+D Cartocor", "valor": 4, "color": "#6d4c41"}, {"label": "Innovación", "valor": 3, "color": "#37474f"}, {"label": "Calidad Logistica", "valor": 3, "color": "#ad1457"}, {"label": "MKT Alimentos", "valor": 3, "color": "#455a64"}, {"label": "Depósitos", "valor": 3, "color": "#5d4037"}, {"label": "MÉXICO I+D", "valor": 2, "color": "#c2185b"}, {"label": "ARDION", "valor": 2, "color": "#00796b"}, {"label": "MKT Comex", "valor": 2, "color": "#ef6c00"}, {"label": "OTRAS ÁREAS MKT", "valor": 2, "color": "#bf360c"}, {"label": "COMEX", "valor": 2, "color": "#546e7a"}, {"label": "Legales corporativo", "valor": 2, "color": "#3949ab"}, {"label": "Calidad Bagley", "valor": 2, "color": "#00897b"}, {"label": "MKT ALIMENTOS", "valor": 1, "color": "#0097a7"}, {"label": "Calidad Ingrecor", "valor": 1, "color": "#795548"}, {"label": "PACKAGING I+D", "valor": 1, "color": "#4527a0"}, {"label": "I+D Corporativo", "valor": 1, "color": "#2e7d32"}, {"label": "I+D Angola", "valor": 1, "color": "#0369a1"}, {"label": "MKT CONFECTIONARY", "valor": 1, "color": "#15803d"}, {"label": "Jefe de Operaciones", "valor": 1, "color": "#b45309"}, {"label": "I+D Funcionales", "valor": 1, "color": "#7e22ce"}, {"label": "Nutrición", "valor": 1, "color": "#be123c"}, {"label": "Compras", "valor": 1, "color": "#0f766e"}, {"label": "Calidad Packaging", "valor": 1, "color": "#334155"}];
+
 const treemapSolicData = [
   { label: 'ALA', valor: 19, color: '#1f618d' },
   { label: 'I+D Bagley', valor: 8, color: '#0288d1' },
@@ -78,97 +139,19 @@ const treemapTareasData = [
   { label: 'Capacitación', valor: 3, color: '#21618c' }
 ];
 
-// Datos Acumulados Ene - Oct 2026 (7 Áreas I+D)
-const areasClientesAcumData = {
-  labels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'],
-  solic: [9.22, 10.18, 18.02, 6.33, 0.96, 1.65, 2.48],
-  horas: [3.14, 6.99, 8.60, 2.18, 0.50, 0.42, 0.97]
-};
-
-// Solicitudes Acumuladas Ene - Oct 2026 (Todas las 38 áreas activas — Total: 727)
-const treemapTodasAreasAcum = [
-  { label: 'ALA', valor: 239, color: '#1f618d' },
-  { label: 'I+D Brasil', valor: 131, color: '#1b5e20' },
-  { label: 'I+D Alimentos', valor: 74, color: '#2e7d32' },
-  { label: 'I+D Bagley', valor: 67, color: '#0288d1' },
-  { label: 'I+D Confectionary', valor: 46, color: '#7b1fa2' },
-  { label: 'I+D Ingrecor', valor: 18, color: '#a04000' },
-  { label: 'MKT Confectionary', valor: 14, color: '#1e4620' },
-  { label: 'I+D Chile', valor: 12, color: '#102a43' },
-  { label: 'Calidad Alimentos', valor: 11, color: '#006064' },
-  { label: 'Comex', valor: 11, color: '#1a365d' },
-  { label: 'Sin valor', valor: 11, color: '#6a1b9a' },
-  { label: 'Logistica Comex', valor: 10, color: '#00838f' },
-  { label: 'ALA Interno', valor: 9, color: '#d84315' },
-  { label: 'I+D México', valor: 8, color: '#0d381e' },
-  { label: 'Calidad Confectionary', valor: 6, color: '#4a148c' },
-  { label: 'Op Comex', valor: 5, color: '#0277bd' },
-  { label: 'Packaging', valor: 5, color: '#283593' },
-  { label: 'MKT Bagley', valor: 5, color: '#e65100' },
-  { label: 'RT Bolivia', valor: 5, color: '#388e3c' },
-  { label: 'I+D Perú', valor: 4, color: '#00695c' },
-  { label: 'RT Uruguay', valor: 4, color: '#1565c0' },
-  { label: 'MKT Alimentos', valor: 4, color: '#558b2f' },
-  { label: 'Innovación', valor: 3, color: '#6d4c41' },
-  { label: 'Calidad Logistica', valor: 3, color: '#37474f' },
-  { label: 'Com, Inst, y Serv,MKT', valor: 3, color: '#ad1457' },
-  { label: 'ARDION', valor: 2, color: '#455a64' },
-  { label: 'Legales Corporativo', valor: 2, color: '#5d4037' },
-  { label: 'OTRAS ÁREAS MKT', valor: 2, color: '#c2185b' },
-  { label: 'MKT Comex', valor: 2, color: '#00796b' },
-  { label: 'I+D Cartocor', valor: 2, color: '#ef6c00' },
-  { label: 'Calidad Bagley', valor: 2, color: '#bf360c' },
-  { label: 'Compras', valor: 1, color: '#546e7a' },
-  { label: 'I+D Corporativo', valor: 1, color: '#3949ab' },
-  { label: 'I+D Angola', valor: 1, color: '#00897b' },
-  { label: 'I+D Funcionales', valor: 1, color: '#0097a7' },
-  { label: 'Calidad Ingrecor', valor: 1, color: '#795548' },
-  { label: 'Jefe de Operaciones', valor: 1, color: '#4527a0' },
-  { label: 'Calidad Packaging', valor: 1, color: '#2e7d32' }
-];
-
-// Novedades Regulatorias por Mes (DF-VigReg2026 - Vigilancia Regulatoria.xlsm)
+// Novedades Regulatorias por Mes (listo para actualizar Noviembre cuando se envíe el Excel)
 const novedadesPorMes = [
-  // Ene (0)
   { "ARG": 18, "BRA": 14, "MEX": 12, "CHL": 6, "COL": 5, "URY": 4, "PER": 3, "USA": 8, "ESP": 6, "ITA": 3, "DEU": 4, "FRA": 3, "GBR": 5, "CHN": 4, "KOR": 2, "SAU": 1 },
-  // Feb (1)
   { "ARG": 15, "BRA": 11, "MEX": 9, "CHL": 5, "COL": 4, "URY": 3, "PER": 2, "USA": 7, "ESP": 5, "ITA": 2, "DEU": 3, "FRA": 2, "GBR": 4, "CHN": 3, "KOR": 1, "SAU": 1 },
-  // Mar (2)
   { "ARG": 16, "BRA": 12, "MEX": 10, "CHL": 4, "COL": 5, "URY": 2, "PER": 3, "USA": 9, "ESP": 7, "ITA": 4, "DEU": 5, "FRA": 4, "GBR": 6, "CHN": 2, "KOR": 2, "SAU": 2 },
-  // Abr (3)
   { "ARG": 14, "BRA": 10, "MEX": 8, "CHL": 5, "COL": 3, "URY": 2, "PER": 2, "USA": 6, "ESP": 4, "ITA": 3, "DEU": 3, "FRA": 2, "GBR": 3, "CHN": 1, "KOR": 1, "SAU": 0 },
-  // May (4)
   { "ARG": 20, "BRA": 15, "MEX": 14, "CHL": 7, "COL": 6, "URY": 4, "PER": 4, "USA": 11, "ESP": 8, "ITA": 5, "DEU": 6, "FRA": 4, "GBR": 7, "CHN": 5, "KOR": 3, "SAU": 2 },
-  // Jun (5)
   { "ARG": 17, "BRA": 13, "MEX": 11, "CHL": 6, "COL": 4, "URY": 3, "PER": 3, "USA": 8, "ESP": 6, "ITA": 3, "DEU": 4, "FRA": 3, "GBR": 5, "CHN": 3, "KOR": 2, "SAU": 1 },
-  // Jul (6)
   { "ARG": 19, "BRA": 14, "MEX": 13, "CHL": 8, "COL": 5, "URY": 3, "PER": 4, "USA": 10, "ESP": 7, "ITA": 4, "DEU": 5, "FRA": 3, "GBR": 6, "CHN": 4, "KOR": 4, "SAU": 2 },
-  // Ago (7)
   { "ARG": 16, "BRA": 12, "MEX": 10, "CHL": 6, "COL": 4, "URY": 2, "PER": 3, "USA": 9, "ESP": 5, "ITA": 3, "DEU": 4, "FRA": 3, "GBR": 5, "CHN": 3, "KOR": 2, "SAU": 3 },
-  // Sep (8)
   { "ARG": 22, "BRA": 17, "MEX": 15, "CHL": 9, "COL": 7, "URY": 5, "PER": 4, "ECU": 3, "BOL": 3, "PRY": 2, "USA": 12, "ESP": 9, "ITA": 6, "DEU": 7, "FRA": 5, "GBR": 8, "CHN": 6, "KOR": 5, "SAU": 4, "VNM": 2, "TUR": 2 },
-  // Oct (9) -> 30 novedades exactas actualizadas del nuevo Excel
-  { 
-    "ARG": 8, 
-    "ESP": 2, 
-    "FRA": 2, 
-    "DEU": 2, 
-    "ITA": 2, 
-    "SAU": 3, 
-    "PER": 2, 
-    "CHN": 1, 
-    "USA": 1, 
-    "BRA": 1, 
-    "CHL": 1, 
-    "ECU": 1, 
-    "GTM": 1, 
-    "MAR": 1, 
-    "SRB": 1, 
-    "CPV": 1 
-  },
-  // Nov (10)
-  {},
-  // Dic (11)
+  { "ARG": 8, "ESP": 2, "FRA": 2, "DEU": 2, "ITA": 2, "SAU": 3, "PER": 2, "CHN": 1, "USA": 1, "BRA": 1, "CHL": 1, "ECU": 1, "GTM": 1, "MAR": 1, "SRB": 1, "CPV": 1 },
+  { "ARG": 14, "BRA": 3, "PAN": 1, "CHL": 1, "ECU": 1, "USA": 1, "ESP": 1, "THA": 1, "GBR": 1 },
   {}
 ];
 
@@ -180,89 +163,10 @@ const nombresPaisesES = {
   "GBR": "Reino Unido", "CHN": "China", "KOR": "Corea del Sur",
   "SAU": "Arabia Saudita", "VNM": "Vietnam", "TUR": "Turquía",
   "GTM": "Guatemala", "MAR": "Marruecos", "SRB": "Serbia",
-  "CPV": "Cabo Verde"
+  "CPV": "Cabo Verde", "PAN": "Panamá", "THA": "Tailandia"
 };
 
-// Datos mensuales base (Indicadores del area por mes 2026.xlsx)
-const dataPorMes = [
-  // Enero (0)
-  { solicIng: 116, solicSol: 116, solicSla: 108, tareasIng: 207, tareasFin: 207, tareasOntime: 196, infullGlobal: 100.0, ontimeGlobal: 93.1, infullProc: [100.0, 100.0, 100.0, 100.0, 100.0, 100.0], ontimeProc: [83.3, 95.1, 90.2, 100.0, 100.0, 93.1], sncTotal: 1, sncNoVenc: 1, sncVenc: 0, horasProc: [43.75, 645.2, 580.25, 509.75, 74.25], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [16.24, 7.69, 17.09, 10.26, 0.85, 1.71, 2.56], areasHoras: [3.66, 3.45, 2.73, 2.07, 0.11, 0.86, 1.08] },
-  // Febrero (1)
-  { solicIng: 63, solicSol: 60, solicSla: 53, tareasIng: 150, tareasFin: 150, tareasOntime: 141, infullGlobal: 95.2, ontimeGlobal: 84.1, infullProc: [100.0, 92.9, 97.0, 0, 0, 95.2], ontimeProc: [100.0, 85.7, 81.8, 0, 0, 84.1], sncTotal: 1, sncNoVenc: 1, sncVenc: 0, horasProc: [94.0, 100.25, 243.5, 0.0, 0.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [3.12, 14.06, 26.56, 1.56, 0.0, 3.12, 3.12], areasHoras: [0.57, 15.08, 16.11, 1.48, 0.0, 0.34, 0.91] },
-  // Marzo (2)
-  { solicIng: 76, solicSol: 75, solicSla: 68, tareasIng: 207, tareasFin: 206, tareasOntime: 197, infullGlobal: 98.7, ontimeGlobal: 89.5, infullProc: [0, 97.6, 100.0, 100.0, 0, 98.7], ontimeProc: [0, 85.4, 94.1, 100.0, 0, 89.5], sncTotal: 2, sncNoVenc: 1, sncVenc: 1, horasProc: [0.0, 188.25, 295.75, 6.0, 0.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [3.9, 9.09, 29.87, 6.49, 0.0, 0.0, 3.9], areasHoras: [4.29, 7.04, 31.07, 2.4, 0.0, 0.0, 0.77] },
-  // Abril (3)
-  { solicIng: 77, solicSol: 76, solicSla: 67, tareasIng: 240, tareasFin: 240, tareasOntime: 228, infullGlobal: 98.7, ontimeGlobal: 87.0, infullProc: [100.0, 100.0, 96.6, 0, 0, 98.7], ontimeProc: [100.0, 86.7, 86.2, 0, 0, 87.0], sncTotal: 3, sncNoVenc: 1, sncVenc: 2, horasProc: [30.0, 137.85, 219.0, 0.0, 0.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [8.97, 5.13, 32.05, 5.13, 2.56, 2.56, 0.0], areasHoras: [8.53, 8.01, 22.23, 2.58, 0.65, 0.32, 0.0] },
-  // Mayo (4)
-  { solicIng: 65, solicSol: 65, solicSla: 57, tareasIng: 249, tareasFin: 248, tareasOntime: 241, infullGlobal: 100.0, ontimeGlobal: 87.7, infullProc: [100.0, 100.0, 100.0, 0, 100.0, 100.0], ontimeProc: [33.3, 94.6, 87.0, 0, 50.0, 87.7], sncTotal: 5, sncNoVenc: 1, sncVenc: 4, horasProc: [9.0, 167.25, 204.25, 0.0, 54.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [12.31, 7.69, 21.54, 4.62, 0.0, 0.0, 1.54], areasHoras: [5.18, 4.83, 14.79, 7.54, 0.0, 0.0, 0.92] },
-  // Junio (5)
-  { solicIng: 85, solicSol: 67, solicSla: 64, tareasIng: 239, tareasFin: 239, tareasOntime: 229, infullGlobal: 78.8, ontimeGlobal: 75.3, infullProc: [50.0, 89.7, 93.8, 0.0, 0.0, 78.8], ontimeProc: [25.0, 89.7, 87.5, 0.0, 0.0, 75.3], sncTotal: 22, sncNoVenc: 15, sncVenc: 7, horasProc: [129.0, 478.25, 395.0, 115.0, 27.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [4.71, 3.53, 11.76, 7.06, 0.0, 2.35, 2.35], areasHoras: [0.7, 0.79, 6.23, 1.27, 0.0, 0.35, 0.26] },
-  // Julio (6)
-  { solicIng: 63, solicSol: 55, solicSla: 50, tareasIng: 221, tareasFin: 219, tareasOntime: 212, infullGlobal: 87.3, ontimeGlobal: 79.4, infullProc: [0, 96.4, 89.7, 33.3, 33.3, 87.3], ontimeProc: [0, 82.1, 86.2, 33.3, 33.3, 79.4], sncTotal: 34, sncNoVenc: 23, sncVenc: 11, horasProc: [0.0, 95.25, 277.5, 121.5, 17.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [4.69, 10.94, 14.06, 9.38, 1.56, 1.56, 3.12], areasHoras: [1.03, 10.76, 5.33, 1.76, 4.01, 0.2, 1.86] },
-  // Agosto (7)
-  { solicIng: 57, solicSol: 51, solicSla: 47, tareasIng: 198, tareasFin: 198, tareasOntime: 196, infullGlobal: 89.5, ontimeGlobal: 82.5, infullProc: [100.0, 96.2, 85.7, 0, 50.0, 89.5], ontimeProc: [100.0, 84.6, 82.1, 0, 50.0, 82.5], sncTotal: 48, sncNoVenc: 27, sncVenc: 21, horasProc: [1.0, 350.45, 309.75, 0.0, 35.5], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [5.26, 24.56, 10.53, 8.77, 0.0, 3.51, 1.75], areasHoras: [1.79, 9.87, 1.54, 1.0, 0.0, 0.29, 0.43] },
-  // Septiembre (8)
-  { solicIng: 62, solicSol: 58, solicSla: 52, tareasIng: 234, tareasFin: 231, tareasOntime: 228, infullGlobal: 93.5, ontimeGlobal: 83.9, infullProc: [0.0, 94.7, 100.0, 0, 50.0, 93.5], ontimeProc: [0.0, 84.2, 90.5, 0, 50.0, 83.9], sncTotal: 71, sncNoVenc: 32, sncVenc: 39, horasProc: [0.0, 161.25, 150.25, 0.0, 12.6], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [16.13, 14.52, 6.45, 6.45, 4.84, 1.61, 3.23], areasHoras: [5.09, 18.67, 8.64, 4.17, 2.47, 0.62, 2.47] },
-  // Octubre (9)
-  { solicIng: 58, solicSol: 39, solicSla: 37, tareasIng: 153, tareasFin: 151, tareasOntime: 149, infullGlobal: 67.2, ontimeGlobal: 63.8, infullProc: [0, 78.9, 50.0, 0.0, 0.0, 67.2], ontimeProc: [0, 76.3, 44.4, 0.0, 0.0, 63.8], sncTotal: 90, sncNoVenc: 45, sncVenc: 45, horasProc: [0.0, 107.7, 142.5, 31.0, 27.0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [13.79, 12.07, 5.17, 0.0, 0.0, 0.0, 3.45], areasHoras: [5.68, 16.39, 1.78, 0.0, 0.0, 0.0, 2.76] },
-  // Noviembre (10)
-  { solicIng: 0, solicSol: 0, solicSla: 0, tareasIng: 0, tareasFin: 0, tareasOntime: 0, infullGlobal: 0, ontimeGlobal: 0, infullProc: [0,0,0,0,0,0], ontimeProc: [0,0,0,0,0,0], sncTotal: 90, sncNoVenc: 45, sncVenc: 45, horasProc: [0,0,0,0,0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [0,0,0,0,0,0,0], areasHoras: [0,0,0,0,0,0,0] },
-  // Diciembre (11)
-  { solicIng: 0, solicSol: 0, solicSla: 0, tareasIng: 0, tareasFin: 0, tareasOntime: 0, infullGlobal: 0, ontimeGlobal: 0, infullProc: [0,0,0,0,0,0], ontimeProc: [0,0,0,0,0,0], sncTotal: 90, sncNoVenc: 45, sncVenc: 45, horasProc: [0,0,0,0,0], areasLabels: ['I+D Bagley', 'I+D Alimentos', 'I+D Brasil', 'I+D Confectionary', 'I+D México', 'I+D Chile', 'I+D Ingrecor'], areasSolic: [0,0,0,0,0,0,0], areasHoras: [0,0,0,0,0,0,0] }
-];
-
-// Consolidación trimestral automática
-function calcularDatosTrimestre(mesesIndices) {
-  let solicIng = 0, solicSol = 0, solicSla = 0;
-  let tareasIng = 0, tareasFin = 0, tareasOntime = 0;
-  let horasProc = [0, 0, 0, 0, 0];
-  let sncTotal = 0, sncNoVenc = 0, sncVenc = 0;
-
-  mesesIndices.forEach(idx => {
-    const m = dataPorMes[idx];
-    solicIng += m.solicIng;
-    solicSol += m.solicSol;
-    solicSla += m.solicSla;
-    tareasIng += m.tareasIng;
-    tareasFin += m.tareasFin;
-    tareasOntime += m.tareasOntime;
-    for (let i = 0; i < 5; i++) {
-      horasProc[i] += m.horasProc[i];
-    }
-  });
-
-  const ultimoMesConDatos = [...mesesIndices].reverse().find(idx => dataPorMes[idx].solicIng > 0) ?? mesesIndices[0];
-  sncTotal = dataPorMes[ultimoMesConDatos].sncTotal;
-  sncNoVenc = dataPorMes[ultimoMesConDatos].sncNoVenc;
-  sncVenc = dataPorMes[ultimoMesConDatos].sncVenc;
-
-  const infullGlobal = solicIng > 0 ? Number(((solicSol / solicIng) * 100).toFixed(1)) : 0;
-  const ontimeGlobal = solicIng > 0 ? Number(((solicSla / solicIng) * 100).toFixed(1)) : 0;
-
-  const infullProc = dataPorMes[ultimoMesConDatos].infullProc;
-  const ontimeProc = dataPorMes[ultimoMesConDatos].ontimeProc;
-
-  return {
-    solicIng, solicSol, solicSla,
-    tareasIng, tareasFin, tareasOntime,
-    infullGlobal, ontimeGlobal,
-    infullProc, ontimeProc,
-    sncTotal, sncNoVenc, sncVenc,
-    horasProc,
-    areasLabels: dataPorMes[ultimoMesConDatos].areasLabels,
-    areasSolic: dataPorMes[ultimoMesConDatos].areasSolic,
-    areasHoras: dataPorMes[ultimoMesConDatos].areasHoras
-  };
-}
-
-const dataTrimestres = {
-  "Q1": calcularDatosTrimestre([0, 1, 2]),
-  "Q2": calcularDatosTrimestre([3, 4, 5]),
-  "Q3": calcularDatosTrimestre([6, 7, 8]),
-  "Q4": calcularDatosTrimestre([9, 10, 11])
-};
-
-function consolidarNovedadesTrimestre(indices) {
+function consolidarNovedades(indices) {
   const result = {};
   indices.forEach(idx => {
     const novs = novedadesPorMes[idx] || {};
@@ -274,12 +178,62 @@ function consolidarNovedadesTrimestre(indices) {
 }
 
 const novedadesPorTrimestre = {
-  "Q1": consolidarNovedadesTrimestre([0, 1, 2]),
-  "Q2": consolidarNovedadesTrimestre([3, 4, 5]),
-  "Q3": consolidarNovedadesTrimestre([6, 7, 8]),
-  "Q4": novedadesPorMes[9] // 30 novedades de Octubre
+  "Q1": consolidarNovedades([0, 1, 2]),
+  "Q2": consolidarNovedades([3, 4, 5]),
+  "Q3": consolidarNovedades([6, 7, 8]),
+  "Q4": consolidarNovedades([9, 10, 11])
 };
 
+// Consolidación trimestral automática
+function calcularDatosTrimestre(mesesIndices) {
+  let solicIng = 0, solicSol = 0, solicSla = 0;
+  let tareasIng = 0, tareasFin = 0, tareasOntime = 0;
+  let sncMesTotal = 0, sncMesNoVenc = 0, sncMesVenc = 0;
+  let horasProc = [0, 0, 0, 0, 0];
+
+  mesesIndices.forEach(idx => {
+    const m = dataPorMes[idx];
+    solicIng += m.solicIng;
+    solicSol += m.solicSol;
+    solicSla += m.solicSla;
+    tareasIng += m.tareasIng;
+    tareasFin += m.tareasFin;
+    tareasOntime += m.tareasOntime;
+    sncMesTotal += m.sncMesTotal;
+    sncMesNoVenc += m.sncMesNoVenc;
+    sncMesVenc += m.sncMesVenc;
+    for (let i = 0; i < 5; i++) horasProc[i] += m.horasProc[i];
+  });
+
+  const ultimoMesConDatos = [...mesesIndices].reverse().find(idx => dataPorMes[idx].solicIng > 0) ?? mesesIndices[0];
+  const last = dataPorMes[ultimoMesConDatos];
+
+  return {
+    solicIng, solicSol, solicSla,
+    tareasIng, tareasFin, tareasOntime,
+    infullGlobal: solicIng > 0 ? Number(((solicSol / solicIng) * 100).toFixed(1)) : 0,
+    ontimeGlobal: solicIng > 0 ? Number(((solicSla / solicIng) * 100).toFixed(1)) : 0,
+    infullProc: last.infullProc,
+    ontimeProc: last.ontimeProc,
+    sncMesTotal, sncMesNoVenc, sncMesVenc,
+    sncTotal: last.sncTotal, sncNoVenc: last.sncNoVenc, sncVenc: last.sncVenc,
+    horasProc,
+    areasLabels: last.areasLabels,
+    areasSolic: last.areasSolic,
+    areasHoras: last.areasHoras
+  };
+}
+
+const dataTrimestres = {
+  "Q1": calcularDatosTrimestre([0, 1, 2]),
+  "Q2": calcularDatosTrimestre([3, 4, 5]),
+  "Q3": calcularDatosTrimestre([6, 7, 8]),
+  "Q4": calcularDatosTrimestre([9, 10, 11])
+};
+
+// =========================================================================
+// PLUGINS DE ETIQUETAS EN PUNTOS Y BARRAS
+// =========================================================================
 const pluginValoresEnBarras = {
   id: 'pluginValoresEnBarras',
   afterDatasetsDraw(chart) {
@@ -304,15 +258,58 @@ const pluginValoresEnBarras = {
   }
 };
 
-let chartMetas, chartInfull, chartOntime, chartFlujos, chartSNC, chartHoras, chartAreas, chartAreasAcum, chartHorasReg, chartTiempoRta, chartTiempoMes;
-let modoFiltro = 'mes'; 
-let currentSelectedMonth = 9; // Octubre por defecto
-let currentSelectedQuarter = 'Q4'; 
+const pluginPorcentajeEnPuntos = {
+  id: 'pluginPorcentajeEnPuntos',
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart;
+    chart.data.datasets.forEach((dataset, datasetIndex) => {
+      if (dataset.borderDash && dataset.borderDash.length > 0) return; // omitir líneas de meta
+      const meta = chart.getDatasetMeta(datasetIndex);
+      if (meta.hidden) return;
+      meta.data.forEach((element, index) => {
+        const val = dataset.data[index];
+        if (val !== null && val !== undefined) {
+          const isFinal = chart.data.labels[index] && String(chart.data.labels[index]).startsWith('FINAL');
+          ctx.save();
+          ctx.fillStyle = isFinal ? '#b91c1c' : (dataset.borderColor || '#0f172a');
+          ctx.font = isFinal ? 'bold 11px Inter, sans-serif' : '600 9.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          const yOffset = datasetIndex === 1 ? 14 : -6;
+          ctx.fillText(Number(val).toFixed(1) + '%', element.x, element.y + yOffset);
+          ctx.restore();
+        }
+      });
+    });
+  }
+};
+
+// =========================================================================
+// ESTADO GLOBAL Y REFERENCIAS A GRÁFICOS
+// =========================================================================
+let chartEvolDifusion, chartEvolAsesoramiento, chartEvolAdvocacy, chartEvolProyectos;
+let chartSNCMes, chartSNCAcum, chartTiempoAses, chartTiempoAsesAcum;
+let chartInfull, chartOntime, chartHoras, chartHorasReg, chartAreas, chartAreasAcum;
+
+let modoFiltro = 'mes';
+let currentSelectedMonth = 10; // Noviembre por defecto
+let currentSelectedQuarter = 'Q4';
+let modoMapa = 'periodo'; // 'periodo' | 'acumulado'
 
 let mapaMundial = null;
 let geojsonLayer = null;
 let geojsonData = null;
 
+function getMesCorte() {
+  if (modoFiltro === 'mes') return currentSelectedMonth;
+  return currentSelectedQuarter === 'Q1' ? 2 :
+         currentSelectedQuarter === 'Q2' ? 5 :
+         currentSelectedQuarter === 'Q3' ? 8 : 10;
+}
+
+// =========================================================================
+// MAPA MUNDIAL
+// =========================================================================
 function getColorNovedades(d) {
   return d > 15 ? '#581c87' :
          d >= 10 ? '#7e22ce' :
@@ -346,36 +343,40 @@ async function initMapa() {
 
 function actualizarCapaMapa() {
   if (!mapaMundial || !geojsonData) return;
+  if (geojsonLayer) mapaMundial.removeLayer(geojsonLayer);
 
-  if (geojsonLayer) {
-    mapaMundial.removeLayer(geojsonLayer);
+  const mesCorte = getMesCorte();
+  let datosPeriodo;
+  if (modoMapa === 'acumulado') {
+    const indices = Array.from({ length: mesCorte + 1 }, (_, i) => i);
+    datosPeriodo = consolidarNovedades(indices);
+  } else {
+    datosPeriodo = modoFiltro === 'mes'
+      ? (novedadesPorMes[currentSelectedMonth] || {})
+      : (novedadesPorTrimestre[currentSelectedQuarter] || {});
   }
-
-  const datosPeriodo = modoFiltro === 'mes' 
-    ? (novedadesPorMes[currentSelectedMonth] || {}) 
-    : (novedadesPorTrimestre[currentSelectedQuarter] || {});
 
   let totalPeriodo = 0;
   Object.values(datosPeriodo).forEach(cant => totalPeriodo += cant);
-  
   const badgeTotal = document.getElementById('badge-total-novedades');
-  if (badgeTotal) {
-    badgeTotal.textContent = `Total Novedades: ${totalPeriodo}`;
+  if (badgeTotal) badgeTotal.textContent = `Total Novedades: ${totalPeriodo}`;
+
+  const tagMapa = document.getElementById('tag-mapa');
+  if (tagMapa) {
+    tagMapa.textContent = modoMapa === 'acumulado'
+      ? `Acumulado Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`
+      : (modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter);
   }
 
   geojsonLayer = L.geoJson(geojsonData, {
-    style: function (feature) {
-      const iso = feature.id;
-      const cantidad = datosPeriodo[iso] || 0;
-      return {
-        fillColor: getColorNovedades(cantidad),
-        weight: 1,
-        opacity: 1,
-        color: '#cbd5e1',
-        fillOpacity: 0.85
-      };
-    },
-    onEachFeature: function (feature, layer) {
+    style: feature => ({
+      fillColor: getColorNovedades(datosPeriodo[feature.id] || 0),
+      weight: 1,
+      opacity: 1,
+      color: '#cbd5e1',
+      fillOpacity: 0.85
+    }),
+    onEachFeature: (feature, layer) => {
       const iso = feature.id;
       const nombreES = nombresPaisesES[iso] || feature.properties.name;
       const cantidad = datosPeriodo[iso] || 0;
@@ -385,35 +386,28 @@ function actualizarCapaMapa() {
           <strong>${nombreES}</strong>
           <span>Novedades: <b>${cantidad}</b></span>
         </div>
-      `, {
-        sticky: true,
-        direction: 'auto',
-        className: 'custom-map-tooltip'
-      });
+      `, { sticky: true, direction: 'auto', className: 'custom-map-tooltip' });
 
       layer.on({
-        mouseover: function (e) {
-          const l = e.target;
-          l.setStyle({ weight: 2.5, color: '#0284c7', fillOpacity: 0.95 });
-          if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
-            l.bringToFront();
-          }
+        mouseover: e => {
+          e.target.setStyle({ weight: 2.5, color: '#0284c7', fillOpacity: 0.95 });
+          if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) e.target.bringToFront();
         },
-        mouseout: function (e) {
-          geojsonLayer.resetStyle(e.target);
-        }
+        mouseout: e => geojsonLayer.resetStyle(e.target)
       });
     }
   }).addTo(mapaMundial);
 }
 
+// =========================================================================
+// TREEMAPS
+// =========================================================================
 function renderTreemap(containerId, items, factorEscala = 1) {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = '';
 
   const total = items.reduce((acc, curr) => acc + (curr.valor * factorEscala), 0);
-
   items.forEach(item => {
     const valCalculado = Math.round(item.valor * factorEscala);
     if (valCalculado <= 0) return;
@@ -424,569 +418,530 @@ function renderTreemap(containerId, items, factorEscala = 1) {
     box.style.backgroundColor = item.color;
     box.style.flexBasis = `calc(${Math.max(peso * 1.8, 14)}% - 6px)`;
     box.style.flexGrow = (peso / 4).toFixed(2);
-
-    box.innerHTML = `
-      <span class="tm-label">${item.label}</span>
-      <span class="tm-val">${valCalculado}</span>
-    `;
-
+    box.innerHTML = `<span class="tm-label">${item.label}</span><span class="tm-val">${valCalculado}</span>`;
     container.appendChild(box);
   });
 }
 
-function initCharts() {
-  // 1. Evolución Real vs Meta
-  chartMetas = new Chart(document.getElementById('chartEvolucionMetas'), {
+// =========================================================================
+// INICIALIZACIÓN DE GRÁFICOS
+// =========================================================================
+const metasEvolProceso = {
+  difusion: { infull: 99.6, ontime: 81.0 },
+  asesoramiento: { infull: 100.0, ontime: 91.0 },
+  advocacy: { infull: 100.0, ontime: null },
+  proyectos: { infull: 100.0, ontime: null }
+};
+
+function crearConfigEvolutivo(conOntime, metaInfull, metaOntime = null, yMin = 30) {
+  const datasets = [
+    {
+      label: 'INFULL %',
+      data: [],
+      borderColor: '#0284c7',
+      backgroundColor: 'rgba(2, 132, 199, 0.1)',
+      borderWidth: 2.5,
+      tension: 0.25,
+      pointRadius: ctx => (ctx.chart.data.labels[ctx.dataIndex] && String(ctx.chart.data.labels[ctx.dataIndex]).startsWith('FINAL') ? 7 : 4),
+      pointBackgroundColor: ctx => (ctx.chart.data.labels[ctx.dataIndex] && String(ctx.chart.data.labels[ctx.dataIndex]).startsWith('FINAL') ? '#dc2626' : '#0284c7')
+    }
+  ];
+
+  if (conOntime) {
+    datasets.push({
+      label: 'ONTIME %',
+      data: [],
+      borderColor: '#f59e0b',
+      backgroundColor: 'rgba(245, 158, 11, 0.1)',
+      borderWidth: 2.5,
+      tension: 0.25,
+      pointRadius: ctx => (ctx.chart.data.labels[ctx.dataIndex] && String(ctx.chart.data.labels[ctx.dataIndex]).startsWith('FINAL') ? 7 : 4),
+      pointBackgroundColor: ctx => (ctx.chart.data.labels[ctx.dataIndex] && String(ctx.chart.data.labels[ctx.dataIndex]).startsWith('FINAL') ? '#dc2626' : '#f59e0b')
+    });
+  }
+
+  datasets.push({
+    label: `Meta INFULL (${metaInfull}%)`,
+    data: [],
+    borderColor: '#d97706',
+    borderDash: [5, 5],
+    borderWidth: 1.8,
+    pointRadius: 0,
+    fill: false
+  });
+
+  if (conOntime && metaOntime !== null) {
+    datasets.push({
+      label: `Meta ONTIME (${metaOntime}%)`,
+      data: [],
+      borderColor: '#dc2626',
+      borderDash: [5, 5],
+      borderWidth: 1.8,
+      pointRadius: 0,
+      fill: false
+    });
+  }
+
+  return {
     type: 'line',
-    data: {
-      labels: nombresMesesAbrev,
-      datasets: [
-        {
-          label: 'INFULL Real',
-          data: [],
-          borderColor: '#0284c7',
-          backgroundColor: 'rgba(2, 132, 199, 0.08)',
-          borderWidth: 2.5,
-          tension: 0.25,
-          pointRadius: ctx => (ctx.dataIndex === currentSelectedMonth && ctx.raw !== null ? 7 : 4),
-          pointBackgroundColor: ctx => (ctx.dataIndex === currentSelectedMonth ? '#fff' : '#0284c7')
-        },
-        {
-          label: 'ONTIME Real',
-          data: [],
-          borderColor: '#06b6d4',
-          backgroundColor: 'rgba(6, 182, 212, 0.08)',
-          borderWidth: 2.5,
-          tension: 0.25,
-          pointRadius: ctx => (ctx.dataIndex === currentSelectedMonth && ctx.raw !== null ? 7 : 4),
-          pointBackgroundColor: ctx => (ctx.dataIndex === currentSelectedMonth ? '#fff' : '#06b6d4')
-        },
-        {
-          label: 'Meta INFULL (100%)',
-          data: Array(12).fill(100),
-          borderColor: '#d97706',
-          borderDash: [5, 5],
-          borderWidth: 1.8,
-          pointRadius: 0
-        },
-        {
-          label: 'Meta ONTIME (87%)',
-          data: Array(12).fill(87),
-          borderColor: '#dc2626',
-          borderDash: [5, 5],
-          borderWidth: 1.8,
-          pointRadius: 0
-        }
-      ]
-    },
+    plugins: [pluginPorcentajeEnPuntos],
+    data: { labels: [], datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      layout: { padding: { top: 24, bottom: 10, left: 6, right: 16 } },
       scales: {
-        y: { min: 40, max: 105, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
+        y: { min: yMin, max: 112, ticks: { callback: v => (v <= 100 ? v + '%' : '') }, grid: { color: 'rgba(0,0,0,0.05)' } },
         x: { grid: { display: false } }
+      },
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11, weight: '600' } } }
       }
     }
-  });
+  };
+}
 
-  // 2. INFULL por Proceso (Combinado)
-  chartInfull = new Chart(document.getElementById('chartInfullProceso'), {
-    data: {
-      labels: procesosLabels,
-      datasets: [
-        {
-          type: 'line',
-          label: 'META INFULL',
-          data: metasInfullProc,
-          borderColor: '#16a34a',
-          backgroundColor: '#16a34a',
-          borderWidth: 2.8,
-          pointRadius: 2.5,
-          tension: 0,
-          fill: false,
-          order: 1
-        },
-        {
-          type: 'bar',
-          label: 'INFULL',
-          data: [],
-          backgroundColor: '#93c5fd',
-          borderColor: '#60a5fa',
-          borderWidth: 1,
-          borderRadius: 4,
-          barPercentage: 0.55,
-          order: 2
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 25, bottom: 5, left: 5, right: 10 } },
-      scales: {
-        y: { min: 0, max: 110, ticks: { stepSize: 20, callback: v => (v <= 100 ? v + ' %' : '') }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } }
-      },
-      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6, font: { size: 11 } } } }
-    }
-  });
+function initCharts() {
+  // --- PESTAÑA PRINCIPAL ---
+  chartEvolDifusion = new Chart(document.getElementById('chartEvolDifusion'), crearConfigEvolutivo(true, 99.6, 81.0, 40));
+  chartEvolAsesoramiento = new Chart(document.getElementById('chartEvolAsesoramiento'), crearConfigEvolutivo(true, 100, 91.0, 40));
+  chartEvolAdvocacy = new Chart(document.getElementById('chartEvolAdvocacy'), crearConfigEvolutivo(false, 100, null, 0));
+  chartEvolProyectos = new Chart(document.getElementById('chartEvolProyectos'), crearConfigEvolutivo(false, 100, null, 0));
 
-  // 3. ONTIME por Proceso (Combinado)
-  chartOntime = new Chart(document.getElementById('chartOntimeProceso'), {
-    data: {
-      labels: procesosLabels,
-      datasets: [
-        {
-          type: 'line',
-          label: 'META ONTIME',
-          data: metasOntimeProc,
-          borderColor: '#22c55e',
-          backgroundColor: '#22c55e',
-          borderWidth: 2.8,
-          pointRadius: 2.5,
-          tension: 0,
-          fill: false,
-          spanGaps: false,
-          order: 1
-        },
-        {
-          type: 'bar',
-          label: 'ONTIME',
-          data: [],
-          backgroundColor: '#fb923c',
-          borderColor: '#f97316',
-          borderWidth: 1,
-          borderRadius: 4,
-          barPercentage: 0.55,
-          order: 2
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 25, bottom: 5, left: 5, right: 10 } },
-      scales: {
-        y: { min: 0, max: 110, ticks: { stepSize: 20, callback: v => (v <= 100 ? v + ' %' : '') }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } }
-      },
-      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6, font: { size: 11 } } } }
-    }
-  });
-
-  // 4. Flujo
-  chartFlujos = new Chart(document.getElementById('chartFlujos'), {
-    type: 'bar',
-    plugins: [pluginValoresEnBarras],
-    data: {
-      labels: ['Ingresadas', 'Solucionadas / Finalizadas', 'Dentro de SLA / En Tiempo'],
-      datasets: [
-        {
-          label: 'Solicitudes',
-          data: [],
-          backgroundColor: ['#ef4444', '#f59e0b', '#10b981'],
-          borderColor: ['#dc2626', '#d97706', '#059669'],
-          borderWidth: 1.2,
-          borderRadius: 6
-        },
-        {
-          label: 'Tareas',
-          data: [],
-          backgroundColor: ['#b91c1c', '#d97706', '#047857'],
-          borderColor: ['#991b1b', '#b45309', '#065f46'],
-          borderWidth: 1.2,
-          borderRadius: 6
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 22, bottom: 5, left: 5, right: 5 } },
-      scales: {
-        y: { grid: { color: 'rgba(0, 0, 0, 0.05)' }, ticks: { font: { size: 11 } } },
-        x: { grid: { display: false }, ticks: { font: { size: 10.5, weight: '600' } } }
-      },
-      plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11.5, weight: '600' } } } }
-    }
-  });
-
-  // 5. SNC (Servicio No Conforme)
-  chartSNC = new Chart(document.getElementById('chartSNC'), {
+  chartSNCMes = new Chart(document.getElementById('chartSNCMes'), {
     type: 'bar',
     plugins: [pluginValoresEnBarras],
     data: {
       labels: ['SNC Total', 'No Vencido', 'Vencido (SLA)'],
-      datasets: [{
-        label: 'Cantidad Acumulada',
-        data: [],
-        backgroundColor: ['#0284c7', '#16a34a', '#dc2626'],
-        borderRadius: 6
-      }]
+      datasets: [{ label: 'Cantidad Período', data: [], backgroundColor: ['#0284c7', '#16a34a', '#dc2626'], borderRadius: 6 }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 22, bottom: 5, left: 5, right: 5 } },
-      scales: {
-        y: { grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false } }
-      },
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 22 } },
+      scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } },
       plugins: { legend: { display: false } }
     }
   });
 
-  // 6. Horas por Proceso
+  chartSNCAcum = new Chart(document.getElementById('chartSNCAcum'), {
+    type: 'bar',
+    plugins: [pluginValoresEnBarras],
+    data: {
+      labels: ['SNC Acumulado', 'No Vencido', 'Vencido (SLA)'],
+      datasets: [{ label: 'Cantidad Acumulada', data: [], backgroundColor: ['#6366f1', '#10b981', '#dc2626'], borderRadius: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 22 } },
+      scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  chartTiempoAses = new Chart(document.getElementById('chartTiempoAses'), {
+    type: 'bar',
+    plugins: [pluginValoresEnBarras],
+    data: {
+      labels: ['Asesoramiento a Clientes'],
+      datasets: [{ label: 'Días Promedio', data: [], backgroundColor: 'rgba(217, 119, 6, 0.55)', borderColor: '#d97706', borderWidth: 1.5, borderRadius: 6, barPercentage: 0.45 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 24 } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => v + ' d' }, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  chartTiempoAsesAcum = new Chart(document.getElementById('chartTiempoAsesAcum'), {
+    type: 'line',
+    data: {
+      labels: nombresMesesAbrev,
+      datasets: [{
+        label: 'Asesoramiento Acumulado (Días)',
+        data: [],
+        borderColor: '#d97706',
+        backgroundColor: 'rgba(217, 119, 6, 0.12)',
+        borderWidth: 2.5,
+        fill: true,
+        tension: 0.25,
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true, ticks: { callback: v => v + ' d' }, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } }
+    }
+  });
+
+  // --- PESTAÑA SECUNDARIA ---
+  chartInfull = new Chart(document.getElementById('chartInfullProceso'), {
+    data: {
+      labels: procesosLabels,
+      datasets: [
+        { type: 'line', label: 'META INFULL', data: metasInfullProc, borderColor: '#16a34a', backgroundColor: '#16a34a', borderWidth: 2.5, pointRadius: 2.5, tension: 0, fill: false, order: 1 },
+        { type: 'bar', label: 'INFULL', data: [], backgroundColor: '#93c5fd', borderColor: '#60a5fa', borderWidth: 1, borderRadius: 4, barPercentage: 0.55, order: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { min: 0, max: 110, ticks: { stepSize: 20, callback: v => (v <= 100 ? v + ' %' : '') } }, x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } } },
+      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6, font: { size: 11 } } } }
+    }
+  });
+
+  chartOntime = new Chart(document.getElementById('chartOntimeProceso'), {
+    data: {
+      labels: procesosLabels,
+      datasets: [
+        { type: 'line', label: 'META ONTIME', data: metasOntimeProc, borderColor: '#22c55e', backgroundColor: '#22c55e', borderWidth: 2.5, pointRadius: 2.5, tension: 0, fill: false, spanGaps: false, order: 1 },
+        { type: 'bar', label: 'ONTIME', data: [], backgroundColor: '#fb923c', borderColor: '#f97316', borderWidth: 1, borderRadius: 4, barPercentage: 0.55, order: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { min: 0, max: 110, ticks: { stepSize: 20, callback: v => (v <= 100 ? v + ' %' : '') } }, x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } } },
+      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 6, font: { size: 11 } } } }
+    }
+  });
+
+
+
   chartHoras = new Chart(document.getElementById('chartHorasProceso'), {
     type: 'doughnut',
     data: {
       labels: ['Advocacy', 'Asesoramiento', 'Difusión', 'Mejora Continua', 'Proyectos'],
-      datasets: [{
-        data: [],
-        backgroundColor: ['#94a3b8', '#0284c7', '#06b6d4', '#64748b', '#d97706'],
-        borderColor: '#ffffff',
-        borderWidth: 2
-      }]
+      datasets: [{ data: [], backgroundColor: ['#94a3b8', '#0284c7', '#06b6d4', '#64748b', '#d97706'], borderColor: '#ffffff', borderWidth: 2 }]
     },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} hs` } } }
-    }
+    options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} hs` } } } }
   });
 
-  // 7. Áreas Clientes
-  chartAreas = new Chart(document.getElementById('chartAreasClientes'), {
-    type: 'bar',
-    data: {
-      labels: [],
-      datasets: [
-        { label: '% Solicitudes Recibidas', data: [], backgroundColor: '#06b6d4', borderColor: '#0891b2', borderWidth: 1, borderRadius: 4 },
-        { label: '% Horas Dedicadas', data: [], backgroundColor: '#f59e0b', borderColor: '#d97706', borderWidth: 1, borderRadius: 4 }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: { 
-        y: { ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false } }
-      }
-    }
-  });
-
-  // 7B. Áreas Clientes Acumulado Ene - Oct
-  chartAreasAcum = new Chart(document.getElementById('chartAreasClientesAcum'), {
-    type: 'bar',
-    data: {
-      labels: areasClientesAcumData.labels,
-      datasets: [
-        { 
-          label: '% Solicitudes Recibidas', 
-          data: areasClientesAcumData.solic, 
-          backgroundColor: '#6366f1',
-          borderColor: '#4f46e5', 
-          borderWidth: 1, 
-          borderRadius: 4 
-        },
-        { 
-          label: '% Horas Dedicadas', 
-          data: areasClientesAcumData.horas, 
-          backgroundColor: '#10b981',
-          borderColor: '#059669', 
-          borderWidth: 1, 
-          borderRadius: 4 
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        y: { ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } }
-      }
-    }
-  });
-
-  // 8. % Horas Registradas (Acumulado)
   chartHorasReg = new Chart(document.getElementById('chartHorasRegistradas'), {
     type: 'line',
     data: {
       labels: nombresMesesAbrev,
       datasets: [{
-        label: '% Horas Registradas (Acumulado)',
+        label: '% Horas Registradas',
         data: [],
         borderColor: '#16a34a',
-        backgroundColor: 'rgba(22, 163, 74, 0.12)',
+        backgroundColor: 'rgba(22, 163, 74, 0.10)',
         borderWidth: 2.5,
         fill: true,
-        tension: 0.25,
+        tension: 0.3,
         pointRadius: ctx => (ctx.dataIndex === currentSelectedMonth && ctx.raw !== null ? 7 : 4),
         pointBackgroundColor: ctx => (ctx.dataIndex === currentSelectedMonth ? '#fff' : '#16a34a')
       }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: { 
-        y: { beginAtZero: true, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false } }
-      }
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { min: 40, max: 130, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } }
     }
   });
 
-  // 9. Tiempo Promedio de Respuesta - Evolución
-  chartTiempoRta = new Chart(document.getElementById('chartTiempoRespuestaEvol'), {
-    type: 'line',
-    data: {
-      labels: nombresMesesAbrev,
-      datasets: [
-        {
-          label: 'Asesoramiento (Días)',
-          data: [],
-          borderColor: '#d97706',
-          borderWidth: 2.2,
-          tension: 0.25,
-          pointRadius: ctx => (ctx.dataIndex === currentSelectedMonth && ctx.raw !== null ? 7 : 4),
-          pointBackgroundColor: ctx => (ctx.dataIndex === currentSelectedMonth ? '#fff' : '#d97706')
-        },
-        {
-          label: 'Difusión Conoc. (Días)',
-          data: [],
-          borderColor: '#7c3aed',
-          borderWidth: 2.2,
-          tension: 0.25,
-          pointRadius: ctx => (ctx.dataIndex === currentSelectedMonth && ctx.raw !== null ? 7 : 4),
-          pointBackgroundColor: ctx => (ctx.dataIndex === currentSelectedMonth ? '#fff' : '#7c3aed')
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 15, bottom: 5, left: 5, right: 10 } },
-      scales: {
-        y: { min: 0, max: 60, ticks: { stepSize: 15, callback: v => v + ' d' }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false } }
-      },
-      plugins: {
-        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 6, font: { size: 10 } } },
-        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw !== null ? ctx.raw + ' d' : 'S/D'}` } }
-      }
-    }
-  });
-
-  // 10. Tiempo Promedio Respuesta del Período
-  chartTiempoMes = new Chart(document.getElementById('chartTiempoRespuestaMes'), {
+  chartAreas = new Chart(document.getElementById('chartAreasClientes'), {
     type: 'bar',
     plugins: [pluginValoresEnBarras],
     data: {
-      labels: ['Asesoramiento', 'Difusión'],
-      datasets: [{
-        label: 'Días Promedio',
-        data: [],
-        backgroundColor: ['rgba(244, 114, 182, 0.45)', 'rgba(134, 239, 172, 0.45)'],
-        borderColor: ['#ec4899', '#22c55e'],
-        borderWidth: 1.5,
-        borderRadius: 6,
-        barPercentage: 0.6
-      }]
+      labels: [],
+      datasets: [
+        { label: '% Solicitudes Recibidas', data: [], backgroundColor: '#06b6d4', borderColor: '#0891b2', borderWidth: 1, borderRadius: 4 }
+      ]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 22, bottom: 5, left: 5, right: 5 } },
-      scales: {
-        y: { min: 0, max: 70, ticks: { stepSize: 15, callback: v => v.toFixed(0) + 'd' }, grid: { color: 'rgba(0, 0, 0, 0.05)' } },
-        x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: '#334155' } }
-      },
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 20 } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } }, x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  chartAreasAcum = new Chart(document.getElementById('chartAreasClientesAcum'), {
+    type: 'bar',
+    plugins: [pluginValoresEnBarras],
+    data: {
+      labels: areasClientesAcumData.labels,
+      datasets: [
+        { label: '% Solicitudes Recibidas', data: areasClientesAcumData.solic, backgroundColor: '#6366f1', borderColor: '#4f46e5', borderWidth: 1, borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 20 } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } }, x: { grid: { display: false }, ticks: { maxRotation: 35, minRotation: 25, font: { size: 10 } } } },
       plugins: { legend: { display: false } }
     }
   });
 }
 
+// =========================================================================
+// ACTUALIZACIÓN DE LOS 4 EVOLUTIVOS POR PROCESO Y AÑO
+// =========================================================================
+function actualizarEvolutivoProceso(clave, chartObj, selectId, tagId, noteId, conOntime) {
+  const anio = parseInt(document.getElementById(selectId).value, 10);
+  const tagEl = document.getElementById(tagId);
+  const noteEl = document.getElementById(noteId);
+  const mesCorte = getMesCorte();
+  const metas = metasEvolProceso[clave];
+
+  if (anio === 2026) {
+    chartObj.data.labels = nombresMesesAbrev;
+    const infullData = evol2026[clave].infull.map((v, i) => (i <= mesCorte ? v : null));
+    chartObj.data.datasets[0].data = infullData;
+    if (conOntime) {
+      const ontimeData = evol2026[clave].ontime.map((v, i) => (i <= mesCorte ? v : null));
+      chartObj.data.datasets[1].data = ontimeData;
+      chartObj.data.datasets[2].data = Array(nombresMesesAbrev.length).fill(metas.infull);
+      chartObj.data.datasets[3].data = Array(nombresMesesAbrev.length).fill(metas.ontime);
+    } else {
+      chartObj.data.datasets[1].data = Array(nombresMesesAbrev.length).fill(metas.infull);
+    }
+    if (tagEl) tagEl.textContent = `Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`;
+    if (noteEl) noteEl.textContent = 'Evolución mensual 2026';
+  } else {
+    const hist = historicoProcesosTrimestral[clave][anio];
+    chartObj.data.labels = hist.labels;
+    chartObj.data.datasets[0].data = hist.infull;
+    if (conOntime) {
+      chartObj.data.datasets[1].data = hist.ontime;
+      chartObj.data.datasets[2].data = Array(hist.labels.length).fill(metas.infull);
+      chartObj.data.datasets[3].data = Array(hist.labels.length).fill(metas.ontime);
+      if (noteEl) noteEl.textContent = `Cierre ${anio} — INFULL: ${hist.finalInfull}% | ONTIME: ${hist.finalOntime}%`;
+    } else {
+      chartObj.data.datasets[1].data = Array(hist.labels.length).fill(metas.infull);
+      if (noteEl) noteEl.textContent = `Cierre ${anio} — INFULL Final: ${hist.finalInfull}%`;
+    }
+    if (tagEl) tagEl.textContent = `Año ${anio} (Trim. + Final)`;
+  }
+  chartObj.update();
+}
+
+function actualizarKPIReclamos() {
+  const anio = parseInt(document.getElementById('select-anio-reclamos').value, 10);
+  const valEl = document.getElementById('kpi-reclamos');
+  const subEl = document.getElementById('kpi-reclamos-sub');
+  const mesCorte = getMesCorte();
+
+  if (anio === 2026) {
+    let acum = 0;
+    for (let i = 0; i <= mesCorte; i++) acum += dataPorMes[i].reclamos;
+    valEl.textContent = acum;
+    subEl.textContent = `Acumulado Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`;
+  } else {
+    const h = historicoReclamosAnual[anio];
+    valEl.textContent = h.cant;
+    subEl.textContent = `Dato final ${anio} (Índice: ${h.pct})`;
+  }
+}
+
+function actualizarKPIFelicitaciones() {
+  const anio = parseInt(document.getElementById('select-anio-felicitaciones').value, 10);
+  const valEl = document.getElementById('kpi-felicitaciones');
+  const subEl = document.getElementById('kpi-felicitaciones-sub');
+  const mesCorte = getMesCorte();
+
+  if (anio === 2026) {
+    let acum = 0;
+    for (let i = 0; i <= mesCorte; i++) acum += dataPorMes[i].felicitaciones;
+    valEl.textContent = acum;
+    subEl.textContent = `Acumulado Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`;
+  } else {
+    valEl.textContent = historicoFelicitacionesAnual[anio];
+    subEl.textContent = `Dato final ${anio}`;
+  }
+}
+
+function actualizarTiempoAses() {
+  const anio = parseInt(document.getElementById('select-anio-tiempo').value, 10);
+  const tagEl = document.getElementById('tag-tiempo-ases');
+  const noteEl = document.getElementById('note-tiempo-ases');
+  const mesCorte = getMesCorte();
+
+  if (anio === 2026) {
+    let valor = 0;
+    if (modoFiltro === 'mes') {
+      valor = evol2026.tiempoAses[currentSelectedMonth] ?? 0;
+      if (tagEl) tagEl.textContent = nombresMeses[currentSelectedMonth];
+    } else {
+      const mesesTrim = currentSelectedQuarter === 'Q1' ? [0,1,2] :
+                        currentSelectedQuarter === 'Q2' ? [3,4,5] :
+                        currentSelectedQuarter === 'Q3' ? [6,7,8] : [9,10];
+      const vals = mesesTrim.map(m => evol2026.tiempoAses[m]).filter(v => v !== null && v !== undefined);
+      valor = vals.length ? Number((vals.reduce((a,b) => a+b, 0) / vals.length).toFixed(2)) : 0;
+      if (tagEl) tagEl.textContent = currentSelectedQuarter;
+    }
+    chartTiempoAses.data.labels = ['Asesoramiento a Clientes'];
+    chartTiempoAses.data.datasets[0].data = [valor];
+    if (noteEl) noteEl.textContent = 'Promedio del período seleccionado (2026)';
+  } else {
+    const valFinal = historicoTiempoAsesAnual[anio];
+    chartTiempoAses.data.labels = [`Cierre Final ${anio}`];
+    chartTiempoAses.data.datasets[0].data = [valFinal];
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+    if (noteEl) noteEl.textContent = `Valor final anual ${anio}: ${valFinal} días`;
+  }
+  chartTiempoAses.update();
+}
+
+// =========================================================================
+// ACTUALIZACIÓN GENERAL DEL TABLERO
+// =========================================================================
+function actualizarHorasProceso() {
+  const selectEl = document.getElementById('select-anio-horas-proc');
+  const anio = selectEl ? parseInt(selectEl.value, 10) : 2026;
+  const tagEl = document.getElementById('tag-horas');
+
+  if (anio === 2026) {
+    const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
+    const labelPeriodo = modoFiltro === 'mes' ? nombresMeses[currentSelectedMonth] : currentSelectedQuarter;
+    chartHoras.data.datasets[0].data = d.horasProc;
+    if (tagEl) tagEl.textContent = labelPeriodo;
+  } else {
+    chartHoras.data.datasets[0].data = historicoHorasProcesoAnual[anio] || [0, 0, 0, 0, 0];
+    if (tagEl) tagEl.textContent = `Final ${anio}`;
+  }
+  chartHoras.update();
+}
+
+function sincronizarAlturaTopbar() {
+  const topbar = document.querySelector('.topbar');
+  if (topbar) {
+    const h = topbar.offsetHeight + 14;
+    document.documentElement.style.setProperty('--topbar-offset', `${h}px`);
+  }
+}
+
 function actualizarDashboard() {
-  let d, labelPeriodo, mesCorte;
+  const mesCorte = getMesCorte();
+  let d, labelPeriodo;
 
   if (modoFiltro === 'mes') {
     d = dataPorMes[currentSelectedMonth];
     labelPeriodo = nombresMeses[currentSelectedMonth];
-    mesCorte = currentSelectedMonth;
   } else {
     d = dataTrimestres[currentSelectedQuarter];
     labelPeriodo = currentSelectedQuarter === 'Q1' ? 'Q1 (Ene - Mar)' :
                    currentSelectedQuarter === 'Q2' ? 'Q2 (Abr - Jun)' :
-                   currentSelectedQuarter === 'Q3' ? 'Q3 (Jul - Sep)' :
-                   'Q4 (Oct - Dic)';
-    mesCorte = currentSelectedQuarter === 'Q1' ? 2 :
-               currentSelectedQuarter === 'Q2' ? 5 :
-               currentSelectedQuarter === 'Q3' ? 8 : 11;
+                   currentSelectedQuarter === 'Q3' ? 'Q3 (Jul - Sep)' : 'Q4 (Oct - Dic)';
   }
 
-  // 1. Textos
+  const rangoTexto = `Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`;
+
   document.getElementById('subtitulo-periodo').textContent = `Área de Legislación Alimentaria — Período: ${labelPeriodo} 2026`;
   document.getElementById('label-status').textContent = `Datos de ${labelPeriodo}`;
-  
-  const rangoTexto = `Ene - ${nombresMesesAbrev[Math.min(mesCorte, 9)]} 2026`;
-  ['tag-evolucion', 'tag-tiempo-resp', 'tag-horas-reg'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = rangoTexto;
-  });
 
-  ['tag-infull', 'tag-ontime', 'tag-flujo', 'tag-snc', 'tag-horas', 'tag-areas', 'tag-tiempo-mes', 'tag-treemap-solic', 'tag-treemap-tareas', 'tag-mapa'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = labelPeriodo;
-  });
-
-  const titleTiempoMes = document.getElementById('title-tiempo-mes');
-  if (titleTiempoMes) titleTiempoMes.textContent = `Promedio - ${labelPeriodo}`;
-
-  const titleTreemapSolic = document.getElementById('title-treemap-solic');
-  if (titleTreemapSolic) titleTreemapSolic.textContent = `Solicitudes por Área - ${labelPeriodo}`;
-
-  const titleTreemapTareas = document.getElementById('title-treemap-tareas');
-  if (titleTreemapTareas) titleTreemapTareas.textContent = `Tipo de Tareas - ${labelPeriodo}`;
-
-  const titleMapa = document.getElementById('title-mapa-novedades');
-  if (titleMapa) {
-    titleMapa.textContent = `Vigilancia Regulatoria: Novedades por País - ${labelPeriodo} 2026`;
+  // Acumulados Ene -> mesCorte
+  let acumSolicIng = 0, acumSolicSol = 0, acumSolicSla = 0;
+  let acumTareasIng = 0, acumTareasFin = 0, acumTareasOn = 0;
+  for (let i = 0; i <= mesCorte; i++) {
+    acumSolicIng += dataPorMes[i].solicIng;
+    acumSolicSol += dataPorMes[i].solicSol;
+    acumSolicSla += dataPorMes[i].solicSla;
+    acumTareasIng += dataPorMes[i].tareasIng;
+    acumTareasFin += dataPorMes[i].tareasFin;
+    acumTareasOn += dataPorMes[i].tareasOntime;
   }
 
-  // 2. Tarjetas KPIs
+  // 1. KPIs Principales
   document.getElementById('kpi-solic').textContent = d.solicIng;
   document.getElementById('kpi-solic-sub').textContent = `${d.solicSol} Solucionadas (${d.solicSla} en SLA)`;
 
   document.getElementById('kpi-tareas').textContent = d.tareasIng;
   document.getElementById('kpi-tareas-sub').textContent = `${d.tareasFin} Finalizadas (${d.tareasOntime} a tiempo)`;
 
-  const infullCard = document.getElementById('card-infull');
-  const infullVal = document.getElementById('kpi-infull');
-  const infullSub = document.getElementById('kpi-infull-sub');
-  infullVal.textContent = d.infullGlobal > 0 ? `${d.infullGlobal}%` : 'S/D';
-  if (d.infullGlobal >= 100) {
-    infullCard.className = 'kpi-card success';
-    infullSub.className = 'kpi-sub pos';
-    infullSub.textContent = 'Meta: 100% (Cumplida)';
-  } else if (d.infullGlobal > 0) {
-    infullCard.className = 'kpi-card alert';
-    infullSub.className = 'kpi-sub neg';
-    infullSub.textContent = `Meta: 100% (${(d.infullGlobal - 100).toFixed(1)}%)`;
-  } else {
-    infullCard.className = 'kpi-card';
-    infullSub.className = 'kpi-sub';
-    infullSub.textContent = 'Sin registros';
-  }
+  document.getElementById('kpi-solic-acum').textContent = acumSolicIng;
+  document.getElementById('kpi-solic-acum-sub').textContent = `${acumSolicSol} Finalizadas (${acumSolicSla} a tiempo)`;
 
-  const ontimeCard = document.getElementById('card-ontime');
-  const ontimeVal = document.getElementById('kpi-ontime');
-  const ontimeSub = document.getElementById('kpi-ontime-sub');
-  ontimeVal.textContent = d.ontimeGlobal > 0 ? `${d.ontimeGlobal}%` : 'S/D';
-  if (d.ontimeGlobal >= 87) {
-    ontimeCard.className = 'kpi-card success';
-    ontimeSub.className = 'kpi-sub pos';
-    ontimeSub.textContent = 'Meta: 87% (Cumplida)';
-  } else if (d.ontimeGlobal > 0) {
-    ontimeCard.className = 'kpi-card alert';
-    ontimeSub.className = 'kpi-sub neg';
-    ontimeSub.textContent = `Meta: 87% (${(d.ontimeGlobal - 87).toFixed(1)}%)`;
-  } else {
-    ontimeCard.className = 'kpi-card';
-    ontimeSub.className = 'kpi-sub';
-    ontimeSub.textContent = 'Sin registros';
-  }
+  document.getElementById('kpi-tareas-acum').textContent = acumTareasIng;
+  document.getElementById('kpi-tareas-acum-sub').textContent = `${acumTareasFin} Finalizadas (${acumTareasOn} a tiempo)`;
 
-  document.getElementById('kpi-snc').textContent = d.sncVenc;
-  document.getElementById('kpi-snc-sub').textContent = `SNC Total Acumulado: ${d.sncTotal}`;
+  const pctSncVenc = acumSolicIng > 0 ? ((d.sncVenc / acumSolicIng) * 100).toFixed(1) : '0.0';
+  document.getElementById('kpi-snc').innerHTML = `${d.sncVenc} <span class="kpi-pct">(${pctSncVenc}%)</span>`;
+  document.getElementById('kpi-snc-sub').textContent = `Sobre ${acumSolicIng} solicitudes ingresadas`;
 
- // 3. Evolución Dinámica
-  const serieInfullHastaCorte = historicoEvolucion.infull.map((val, idx) => (idx <= mesCorte ? val : null));
-  const serieOntimeHastaCorte = historicoEvolucion.ontime.map((val, idx) => (idx <= mesCorte ? val : null));
+  document.getElementById('kpi-abiertas').textContent = d.sncTotal;
+  document.getElementById('kpi-abiertas-sub').textContent = `Vencidas: ${d.sncVenc} | En término: ${d.sncNoVenc}`;
 
-  let acumuladoHorasReg = 0;
-  const serieHorasRegHastaCorte = historicoEvolucion.horasReg.map((val, idx) => {
-    if (idx <= mesCorte && val !== null && val !== undefined) {
-      acumuladoHorasReg += val;
-      return Number(acumuladoHorasReg.toFixed(1));
-    }
-    return null;
+  actualizarKPIReclamos();
+  actualizarKPIFelicitaciones();
+
+  // 2. 4 Evolutivos
+  actualizarEvolutivoProceso('difusion', chartEvolDifusion, 'select-anio-difusion', 'tag-difusion', 'note-difusion', true);
+  actualizarEvolutivoProceso('asesoramiento', chartEvolAsesoramiento, 'select-anio-asesoramiento', 'tag-asesoramiento', 'note-asesoramiento', true);
+  actualizarEvolutivoProceso('advocacy', chartEvolAdvocacy, 'select-anio-advocacy', 'tag-advocacy', 'note-advocacy', false);
+  actualizarEvolutivoProceso('proyectos', chartEvolProyectos, 'select-anio-proyectos', 'tag-proyectos', 'note-proyectos', false);
+
+  // 3. SNC Período y Acumulado
+  document.getElementById('tag-snc-mes').textContent = labelPeriodo;
+  document.getElementById('tag-snc-acum').textContent = rangoTexto;
+  chartSNCMes.data.datasets[0].data = [d.sncMesTotal, d.sncMesNoVenc, d.sncMesVenc];
+  chartSNCMes.update();
+  chartSNCAcum.data.datasets[0].data = [d.sncTotal, d.sncNoVenc, d.sncVenc];
+  chartSNCAcum.update();
+
+  // 4. Tiempos Asesoramiento
+  actualizarTiempoAses();
+  document.getElementById('tag-tiempo-ases-acum').textContent = rangoTexto;
+  chartTiempoAsesAcum.data.datasets[0].data = evol2026.tiempoAsesAcum.map((v, i) => (i <= mesCorte ? v : null));
+  chartTiempoAsesAcum.update();
+
+  // 5. Mapa
+  actualizarCapaMapa();
+
+  // 6. Gráficos Secundarios
+  ['tag-infull', 'tag-ontime', 'tag-areas', 'tag-treemap-solic', 'tag-treemap-tareas'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = labelPeriodo;
   });
+  document.getElementById('tag-horas-reg').textContent = rangoTexto;
 
-  const serieAsesHastaCorte = historicoEvolucion.tiempoAses.map((val, idx) => (idx <= mesCorte ? val : null));
-  const serieDifHastaCorte = historicoEvolucion.tiempoDif.map((val, idx) => (idx <= mesCorte ? val : null));
-
-  chartMetas.data.datasets[0].data = serieInfullHastaCorte;
-  chartMetas.data.datasets[1].data = serieOntimeHastaCorte;
-  chartMetas.update();
-
-  chartTiempoRta.data.datasets[0].data = serieAsesHastaCorte;
-  chartTiempoRta.data.datasets[1].data = serieDifHastaCorte;
-  chartTiempoRta.update();
-
-  chartHorasReg.data.datasets[0].data = serieHorasRegHastaCorte;
-  chartHorasReg.update();
-
-  // 4. Gráficos de Proceso y Flujo
   chartInfull.data.datasets[1].data = d.infullProc;
   chartInfull.update();
 
   chartOntime.data.datasets[1].data = d.ontimeProc;
   chartOntime.update();
 
-  chartFlujos.data.datasets[0].data = [d.solicIng, d.solicSol, d.solicSla];
-  chartFlujos.data.datasets[1].data = [d.tareasIng, d.tareasFin, d.tareasOntime];
-  chartFlujos.update();
+  actualizarHorasProceso();
 
-  chartSNC.data.datasets[0].data = [d.sncTotal, d.sncNoVenc, d.sncVenc];
-  chartSNC.update();
+  // % Horas Registradas: Evolución mensual (NO acumulado)
+  chartHorasReg.data.datasets[0].data = historicoHorasReg.map((val, idx) => (idx <= mesCorte ? val : null));
+  chartHorasReg.update();
 
-  chartHoras.data.datasets[0].data = d.horasProc;
-  chartHoras.update();
-
+  // Áreas Clientes: solo % Solicitudes Recibidas
   chartAreas.data.labels = d.areasLabels;
   chartAreas.data.datasets[0].data = d.areasSolic;
-  chartAreas.data.datasets[1].data = d.areasHoras;
   chartAreas.update();
 
-  // 5. Tiempo Promedio del Período
-  let valorAses = 0, valorDif = 0;
-  if (modoFiltro === 'mes') {
-    valorAses = historicoEvolucion.tiempoAses[currentSelectedMonth] ?? 0;
-    valorDif = historicoEvolucion.tiempoDif[currentSelectedMonth] ?? 0;
-  } else {
-    const mesesTrim = currentSelectedQuarter === 'Q1' ? [0, 1, 2] :
-                      currentSelectedQuarter === 'Q2' ? [3, 4, 5] :
-                      currentSelectedQuarter === 'Q3' ? [6, 7, 8] : [9];
-    if (mesesTrim.length > 0) {
-      const sumAses = mesesTrim.reduce((acc, m) => acc + (historicoEvolucion.tiempoAses[m] || 0), 0);
-      const sumDif = mesesTrim.reduce((acc, m) => acc + (historicoEvolucion.tiempoDif[m] || 0), 0);
-      valorAses = Number((sumAses / mesesTrim.length).toFixed(2));
-      valorDif = Number((sumDif / mesesTrim.length).toFixed(2));
-    }
-  }
-  chartTiempoMes.data.datasets[0].data = [valorAses, valorDif];
-  chartTiempoMes.update();
-
-  // 6. Treemaps Dinámicos
   const factorSolic = d.solicIng > 0 ? (d.solicIng / 58) : 0;
   const factorTareas = d.tareasIng > 0 ? (d.tareasIng / 153) : 0;
   renderTreemap('treemap-solic-container', treemapSolicData, factorSolic);
   renderTreemap('treemap-tareas-container', treemapTareasData, factorTareas);
-
-  // 7. Mapa Mundial
-  actualizarCapaMapa();
 }
 
+// =========================================================================
+// EVENTOS DOM
+// =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   initCharts();
   initMapa();
 
+  // Pestañas
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'tab-principales' && mapaMundial) {
+        setTimeout(() => mapaMundial.invalidateSize(), 150);
+      }
+    });
+  });
+
+  // Filtros Mes / Trimestre
   const btnModoMes = document.getElementById('btn-modo-mes');
   const btnModoTrimestre = document.getElementById('btn-modo-trimestre');
   const wrapperMes = document.getElementById('wrapper-select-mes');
   const wrapperTrimestre = document.getElementById('wrapper-select-trimestre');
-  const selectMes = document.getElementById('select-mes');
-  const selectTrimestre = document.getElementById('select-trimestre');
 
   btnModoMes.addEventListener('click', () => {
     modoFiltro = 'mes';
@@ -1006,17 +961,53 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarDashboard();
   });
 
-  selectMes.addEventListener('change', (e) => {
+  document.getElementById('select-mes').addEventListener('change', e => {
     currentSelectedMonth = parseInt(e.target.value, 10);
     actualizarDashboard();
   });
 
-  selectTrimestre.addEventListener('change', (e) => {
+  document.getElementById('select-trimestre').addEventListener('change', e => {
     currentSelectedQuarter = e.target.value;
     actualizarDashboard();
   });
 
-  // Renderiza el treemap acumulado y actualiza el tablero con Octubre seleccionado
+  // Filtros de año independientes
+  document.getElementById('select-anio-reclamos').addEventListener('change', actualizarKPIReclamos);
+  document.getElementById('select-anio-felicitaciones').addEventListener('change', actualizarKPIFelicitaciones);
+  document.getElementById('select-anio-tiempo').addEventListener('change', actualizarTiempoAses);
+
+  document.getElementById('select-anio-difusion').addEventListener('change', () =>
+    actualizarEvolutivoProceso('difusion', chartEvolDifusion, 'select-anio-difusion', 'tag-difusion', 'note-difusion', true));
+  document.getElementById('select-anio-asesoramiento').addEventListener('change', () =>
+    actualizarEvolutivoProceso('asesoramiento', chartEvolAsesoramiento, 'select-anio-asesoramiento', 'tag-asesoramiento', 'note-asesoramiento', true));
+  document.getElementById('select-anio-advocacy').addEventListener('change', () =>
+    actualizarEvolutivoProceso('advocacy', chartEvolAdvocacy, 'select-anio-advocacy', 'tag-advocacy', 'note-advocacy', false));
+  document.getElementById('select-anio-proyectos').addEventListener('change', () =>
+    actualizarEvolutivoProceso('proyectos', chartEvolProyectos, 'select-anio-proyectos', 'tag-proyectos', 'note-proyectos', false));
+
+  // Toggle Mapa Período / Acumulado
+  const btnMapaPer = document.getElementById('btn-mapa-periodo');
+  const btnMapaAcum = document.getElementById('btn-mapa-acumulado');
+  btnMapaPer.addEventListener('click', () => {
+    modoMapa = 'periodo';
+    btnMapaPer.classList.add('active');
+    btnMapaAcum.classList.remove('active');
+    actualizarCapaMapa();
+  });
+  btnMapaAcum.addEventListener('click', () => {
+    modoMapa = 'acumulado';
+    btnMapaAcum.classList.add('active');
+    btnMapaPer.classList.remove('active');
+    actualizarCapaMapa();
+  });
+
+  const selHorasProc = document.getElementById('select-anio-horas-proc');
+  if (selHorasProc) {
+    selHorasProc.addEventListener('change', actualizarHorasProceso);
+  }
+
+  window.addEventListener('resize', sincronizarAlturaTopbar);
+  sincronizarAlturaTopbar();
   renderTreemap('treemap-todas-areas-acum', treemapTodasAreasAcum, 1);
   actualizarDashboard();
 });

@@ -5,58 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="logo.png">
   <title>Dashboard de Indicadores del Área - 2026</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="estilos.css">
 
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
+
   <!-- Leaflet.js para el Mapa Mundial Interactivo -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>
-    body {
-      background-image:
-        linear-gradient(rgba(239, 246, 255, 0.78), rgba(224, 242, 254, 0.78)),
-        url('fondoindicadores_2.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-    }
-  </style>
 </head>
 <body>
 
-  <!-- Contenedor Maestro para estabilizar ante cualquier nivel de zoom -->
   <div class="app-wrapper">
 
     <!-- Encabezado Sticky con Filtro Dual: Mes o Trimestre -->
     <header class="topbar">
-      
-      <!-- Fila 1: Título y Controles de Filtro -->
+
       <div class="topbar-header-row">
         <div class="brand">
           <div class="logo-badge">2026</div>
           <div>
             <h1>Tablero de Control e Indicadores</h1>
-            <p class="subtitle" id="subtitulo-periodo">Área de Legislación Alimentaria — Período: Octubre 2026</p>
+            <p class="subtitle" id="subtitulo-periodo">Área de Legislación Alimentaria — Período: Noviembre 2026</p>
           </div>
         </div>
 
-        <!-- Grupo de Filtros: Modo Mes vs Modo Trimestre -->
         <div class="filter-container">
-          <!-- Botones Toggle Mes / Trimestre -->
           <div class="filter-toggle-group">
             <button type="button" class="btn-toggle active" id="btn-modo-mes">Por Mes</button>
             <button type="button" class="btn-toggle" id="btn-modo-trimestre">Por Trimestre</button>
           </div>
 
-          <!-- Selector de Mes (Visible por defecto) -->
           <div class="select-wrapper" id="wrapper-select-mes">
             <select id="select-mes" class="custom-dropdown">
               <option value="0">Enero</option>
@@ -68,260 +52,441 @@
               <option value="6">Julio</option>
               <option value="7">Agosto</option>
               <option value="8">Septiembre</option>
-              <option value="9" selected>Octubre</option>
-              <option value="10">Noviembre</option>
+              <option value="9">Octubre</option>
+              <option value="10" selected>Noviembre</option>
               <option value="11">Diciembre</option>
             </select>
           </div>
 
-          <!-- Selector de Trimestre (Oculto inicialmente) -->
           <div class="select-wrapper hidden" id="wrapper-select-trimestre">
             <select id="select-trimestre" class="custom-dropdown">
               <option value="Q1">Q1 (Ene - Mar)</option>
               <option value="Q2">Q2 (Abr - Jun)</option>
-              <option value="Q3" selected>Q3 (Jul - Sep)</option>
-              <option value="Q4">Q4 (Oct - Dic)*</option>
+              <option value="Q3">Q3 (Jul - Sep)</option>
+              <option value="Q4" selected>Q4 (Oct - Dic)*</option>
             </select>
           </div>
 
           <div class="badge-status">
-            <span class="status-dot"></span> <span id="label-status">Datos de Octubre</span>
+            <span class="status-dot"></span> <span id="label-status">Datos de Noviembre</span>
           </div>
         </div>
       </div>
 
-      <!-- Fila 2: Banner Institucional Fijo -->
+      <!-- Banner Institucional -->
       <div class="hero-banner">
         <div class="banner-overlay"></div>
         <img src="banner.jpg" alt="Arcor 75 años" class="banner-img">
       </div>
 
+      <!-- Navegación por Pestañas -->
+      <nav class="tabs-bar" aria-label="Navegación de secciones">
+        <button type="button" class="tab-btn active" id="tab-btn-principales" data-tab="tab-principales">
+          Indicadores Principales
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-secundarios" data-tab="tab-secundarios">
+          Indicadores Secundarios
+        </button>
+      </nav>
+
     </header>
 
     <main class="dashboard-container">
-      
-      <!-- Tarjetas Resumen (KPI Cards) con valores iniciales de Octubre -->
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <span class="kpi-label">Solicitudes Ingresadas</span>
-          <div class="kpi-val" id="kpi-solic">58</div>
-          <span class="kpi-sub" id="kpi-solic-sub">39 Solucionadas (37 en SLA)</span>
-        </div>
 
-        <div class="kpi-card">
-          <span class="kpi-label">Tareas Ingresadas</span>
-          <div class="kpi-val" id="kpi-tareas">153</div>
-          <span class="kpi-sub" id="kpi-tareas-sub">151 Finalizadas (149 a tiempo)</span>
-        </div>
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 1: INDICADORES PRINCIPALES                                  -->
+      <!-- =================================================================== -->
+      <div id="tab-principales" class="tab-panel active">
 
-        <div class="kpi-card alert" id="card-infull">
-          <span class="kpi-label">INFULL Global</span>
-          <div class="kpi-val" id="kpi-infull">67.2%</div>
-          <span class="kpi-sub neg" id="kpi-infull-sub">Meta: 100.0% (-32.8%)</span>
-        </div>
+        <!-- Tarjetas KPI Principales (8 tarjetas) -->
+        <section class="kpi-grid kpi-grid-main kpi-sticky-bar" id="kpi-sticky-bar">
 
-        <div class="kpi-card alert" id="card-ontime">
-          <span class="kpi-label">ONTIME Global</span>
-          <div class="kpi-val" id="kpi-ontime">63.8%</div>
-          <span class="kpi-sub neg" id="kpi-ontime-sub">Meta: 87.0% (-23.2%)</span>
-        </div>
+          <!-- 1. Solicitudes Ingresadas (Período) -->
+          <div class="kpi-card">
+            <span class="kpi-label">Solicitudes Ingresadas</span>
+            <div class="kpi-val" id="kpi-solic">52</div>
+            <span class="kpi-sub" id="kpi-solic-sub">36 Solucionadas (35 en SLA)</span>
+          </div>
 
-        <div class="kpi-card danger" id="card-snc">
-          <span class="kpi-label">SNC Vencido Acumulado</span>
-          <div class="kpi-val" id="kpi-snc">45</div>
-          <span class="kpi-sub" id="kpi-snc-sub">SNC Total Acumulado: 90</span>
-        </div>
-      </section>
+          <!-- 2. Tareas Ingresadas (Período) -->
+          <div class="kpi-card">
+            <span class="kpi-label">Tareas Ingresadas</span>
+            <div class="kpi-val" id="kpi-tareas">162</div>
+            <span class="kpi-sub" id="kpi-tareas-sub">152 Finalizadas (150 a tiempo)</span>
+          </div>
 
-      <!-- Grilla General de Gráficos Superiores -->
-      <section class="dashboard-main-grid">
+          <!-- 3. Acumulado Solicitudes -->
+          <div class="kpi-card highlight">
+            <span class="kpi-label">Acumulado Solicitudes</span>
+            <div class="kpi-val" id="kpi-solic-acum">773</div>
+            <span class="kpi-sub" id="kpi-solic-acum-sub">710 Finalizadas (654 a tiempo)</span>
+          </div>
 
-        <!-- 1. Evolución INFULL y ONTIME -->
-        <div class="chart-card col-span-3">
-          <div class="card-header">
-            <h3>Solicitudes - Evolución Mensual Real vs Meta</h3>
-            <span class="tag" id="tag-evolucion">Ene - Oct 2026</span>
+          <!-- 4. Acumulado Tareas -->
+          <div class="kpi-card highlight">
+            <span class="kpi-label">Acumulado Tareas</span>
+            <div class="kpi-val" id="kpi-tareas-acum">2392</div>
+            <span class="kpi-sub" id="kpi-tareas-acum-sub">2366 Finalizadas (2289 a tiempo)</span>
           </div>
-          <div class="chart-wrapper">
-            <canvas id="chartEvolucionMetas"></canvas>
-          </div>
-        </div>
 
-        <!-- 2. INFULL por Proceso -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-infull-proc">Solicitudes - INFULL Real vs Meta</h3>
-            <span class="tag" id="tag-infull">Octubre</span>
+          <!-- 5. SNC Vencido Acumulado + % sobre solicitudes ingresadas -->
+          <div class="kpi-card danger" id="card-snc">
+            <span class="kpi-label">SNC Vencido Acumulado</span>
+            <div class="kpi-val" id="kpi-snc">5 <span class="kpi-pct" id="kpi-snc-pct">(0.6%)</span></div>
+            <span class="kpi-sub" id="kpi-snc-sub">Sobre 773 solicitudes ingresadas</span>
           </div>
-          <div class="chart-wrapper">
-            <canvas id="chartInfullProceso"></canvas>
-          </div>
-        </div>
 
-        <!-- 3. ONTIME por Proceso -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-ontime-proc">Solicitudes - ONTIME Real vs Meta</h3>
-            <span class="tag" id="tag-ontime">Octubre</span>
+          <!-- 6. Solicitudes Abiertas Acumuladas -->
+          <div class="kpi-card alert" id="card-abiertas">
+            <span class="kpi-label">Solicitudes Abiertas Acumuladas</span>
+            <div class="kpi-val" id="kpi-abiertas">55</div>
+            <span class="kpi-sub" id="kpi-abiertas-sub">Vencidas: 5 | En término: 50</span>
           </div>
-          <div class="chart-wrapper">
-            <canvas id="chartOntimeProceso"></canvas>
-          </div>
-        </div>
 
-        <!-- 4. Flujo Mensual (Semáforo) -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-flujo">Flujo: Solicitudes vs Tareas</h3>
-            <span class="tag" id="tag-flujo">Octubre</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartFlujos"></canvas>
-          </div>
-        </div>
-
-        <!-- 5. SNC (Servicio No Conforme) -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-snc">Solicitudes - SNC (Servicio No Conforme)</h3>
-            <span class="tag" id="tag-snc">Octubre</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartSNC"></canvas>
-          </div>
-        </div>
-
-        <!-- 6. Tiempo Dedicado en Procesos -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-horas-proc">Tiempo Dedicado por Proceso (Horas)</h3>
-            <span class="tag" id="tag-horas">Octubre</span>
-          </div>
-          <div class="chart-wrapper pie-wrapper">
-            <canvas id="chartHorasProceso"></canvas>
-          </div>
-        </div>
-
-        <!-- 7. % Horas Registradas (Acumulado) -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3>% Horas Registradas (Acumulado)</h3>
-            <span class="tag" id="tag-horas-reg">Ene - Oct 2026</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartHorasRegistradas"></canvas>
-          </div>
-        </div>
-
-        <!-- 8. Áreas Clientes (Mensual - achicado a 1 columna) -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-areas">Áreas Clientes: % Solic. vs % Hs</h3>
-            <span class="tag" id="tag-areas">Octubre</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartAreasClientes"></canvas>
-          </div>
-        </div>
-
-        <!-- 8B. NUEVO: Áreas Clientes Acumulado Ene - Oct -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3>Áreas Clientes: Acumulado Ene - Oct</h3>
-            <span class="tag">Ene - Oct 2026</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartAreasClientesAcum"></canvas>
-          </div>
-        </div>
-
-        <!-- 9. Tiempo Promedio del Período -->
-        <div class="chart-card col-span-1">
-          <div class="card-header">
-            <h3 id="title-tiempo-mes">Promedio del Período</h3>
-            <span class="tag" id="tag-tiempo-mes">Octubre</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartTiempoRespuestaMes"></canvas>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- Fila de 3 Gráficos Adaptados al Ancho Completo -->
-      <section class="three-row-grid">
-
-        <!-- 10. Tiempo Promedio (Días) - Evolución -->
-        <div class="chart-card card-evol-rta">
-          <div class="card-header">
-            <h3>Tiempo Promedio (Días) - Evolución</h3>
-            <span class="tag" id="tag-tiempo-resp">Ene - Oct 2026</span>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chartTiempoRespuestaEvol"></canvas>
-          </div>
-        </div>
-
-        <!-- 11. Solicitudes por Área (Treemap) -->
-        <div class="chart-card card-treemap">
-          <div class="card-header">
-            <h3 id="title-treemap-solic">Solicitudes por Área</h3>
-            <span class="tag" id="tag-treemap-solic">Octubre</span>
-          </div>
-          <div class="treemap-container" id="treemap-solic-container"></div>
-        </div>
-
-        <!-- 12. Tipo de Tareas (Treemap) -->
-        <div class="chart-card card-treemap">
-          <div class="card-header">
-            <h3 id="title-treemap-tareas">Tipo de Tareas</h3>
-            <span class="tag" id="tag-treemap-tareas">Octubre</span>
-          </div>
-          <div class="treemap-container" id="treemap-tareas-container"></div>
-        </div>
-
-      </section>
-
-      <!-- NUEVA SECCIÓN: SOLICITUDES ACUMULADAS POR ÁREA (TODAS LAS ÁREAS ENE - OCT) -->
-      <section class="full-width-section">
-        <div class="chart-card">
-          <div class="card-header">
-            <h3>Solicitudes por Área — Acumulado Todas las Áreas (727 Total)</h3>
-            <span class="tag">Ene - Oct 2026</span>
-          </div>
-          <div class="treemap-container treemap-full" id="treemap-todas-areas-acum"></div>
-        </div>
-      </section>
-
-      <!-- 13. SECCIÓN: MAPA MUNDIAL DE NOVEDADES REGULATORIAS -->
-      <section class="map-section">
-        <div class="chart-card map-card">
-          <div class="card-header">
-            <div>
-              <h3 id="title-mapa-novedades">Vigilancia Regulatoria: Novedades por País</h3>
-              <span class="subtitle-mapa">Pasa el cursor sobre cada país para consultar la cantidad registrada en el período.</span>
+          <!-- 7. Reclamos del Año (con filtro años anteriores) -->
+          <div class="kpi-card kpi-card-filter">
+            <div class="kpi-header-inline">
+              <span class="kpi-label">Reclamos del Año</span>
+              <select id="select-anio-reclamos" class="mini-select" aria-label="Año Reclamos">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+              </select>
             </div>
-            <div class="map-header-right">
-              <span class="badge-total-nov" id="badge-total-novedades">Total Novedades: 0</span>
-              <span class="tag" id="tag-mapa">Octubre</span>
+            <div class="kpi-val" id="kpi-reclamos">0</div>
+            <span class="kpi-sub" id="kpi-reclamos-sub">Acumulado 2026 (0.00%)</span>
+          </div>
+
+          <!-- 8. Felicitaciones del Año (con filtro años anteriores) -->
+          <div class="kpi-card success kpi-card-filter">
+            <div class="kpi-header-inline">
+              <span class="kpi-label">Felicitaciones del Año</span>
+              <select id="select-anio-felicitaciones" class="mini-select" aria-label="Año Felicitaciones">
+                <option value="2026" selected>2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+              </select>
+            </div>
+            <div class="kpi-val" id="kpi-felicitaciones">9</div>
+            <span class="kpi-sub pos" id="kpi-felicitaciones-sub">Acumulado Ene - Nov 2026</span>
+          </div>
+
+        </section>
+
+        <!-- 4 Gráficos Evolutivos por Proceso (con selector de año 2026 / 2025 / 2024 / 2023) -->
+        <section class="grid-2-cols">
+
+          <!-- Evolutivo 1: Difusión del Conocimiento -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Difusión del Conocimiento — INFULL &amp; ONTIME</h3>
+                <span class="card-sub-note" id="note-difusion">Dato final destacado</span>
+              </div>
+              <div class="card-controls">
+                <select id="select-anio-difusion" class="mini-select">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <span class="tag" id="tag-difusion">2026</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartEvolDifusion"></canvas>
             </div>
           </div>
-          
-          <div class="map-container-wrapper">
-            <div id="mapa-novedades"></div>
-            <!-- Leyenda Coroplética -->
-            <div class="map-legend">
-              <span class="legend-title">Novedades</span>
-              <div class="legend-item"><span class="legend-color" style="background:#581c87;"></span> &gt; 15</div>
-              <div class="legend-item"><span class="legend-color" style="background:#7e22ce;"></span> 10 - 15</div>
-              <div class="legend-item"><span class="legend-color" style="background:#a855f7;"></span> 5 - 9</div>
-              <div class="legend-item"><span class="legend-color" style="background:#c084fc;"></span> 2 - 4</div>
-              <div class="legend-item"><span class="legend-color" style="background:#e9d5ff;"></span> 1</div>
-              <div class="legend-item"><span class="legend-color" style="background:#e2e8f0;"></span> 0</div>
+
+          <!-- Evolutivo 2: Asesoramiento a Clientes -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Asesoramiento a Clientes — INFULL &amp; ONTIME</h3>
+                <span class="card-sub-note" id="note-asesoramiento">Dato final destacado</span>
+              </div>
+              <div class="card-controls">
+                <select id="select-anio-asesoramiento" class="mini-select">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <span class="tag" id="tag-asesoramiento">2026</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartEvolAsesoramiento"></canvas>
             </div>
           </div>
-        </div>
-      </section>
+
+          <!-- Evolutivo 3: Advocacy -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Advocacy — INFULL</h3>
+                <span class="card-sub-note" id="note-advocacy">Dato final destacado</span>
+              </div>
+              <div class="card-controls">
+                <select id="select-anio-advocacy" class="mini-select">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <span class="tag" id="tag-advocacy">2026</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartEvolAdvocacy"></canvas>
+            </div>
+          </div>
+
+          <!-- Evolutivo 4: Participación en Proyectos y Comités -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Proyectos y Comités — INFULL</h3>
+                <span class="card-sub-note" id="note-proyectos">Dato final destacado</span>
+              </div>
+              <div class="card-controls">
+                <select id="select-anio-proyectos" class="mini-select">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+                <span class="tag" id="tag-proyectos">2026</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartEvolProyectos"></canvas>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Fila SNC (Período vs Acumulado) y Tiempos de Respuesta Asesoramiento -->
+        <section class="grid-2-cols">
+
+          <!-- SNC del Período -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3 id="title-snc-mes">Solicitudes — SNC del Período</h3>
+              <span class="tag" id="tag-snc-mes">Noviembre</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartSNCMes"></canvas>
+            </div>
+          </div>
+
+          <!-- SNC Acumulado -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3 id="title-snc-acum">Solicitudes — SNC Acumulado</h3>
+              <span class="tag" id="tag-snc-acum">Ene - Nov 2026</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartSNCAcum"></canvas>
+            </div>
+          </div>
+
+          <!-- Tiempo Promedio Respuesta Asesoramiento (con filtro por año) -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <h3 id="title-tiempo-ases">Tiempo Promedio Respuesta — Asesoramiento</h3>
+                <span class="card-sub-note" id="note-tiempo-ases">Días promedio</span>
+              </div>
+              <div class="card-controls">
+                <select id="select-anio-tiempo" class="mini-select">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                </select>
+                <span class="tag" id="tag-tiempo-ases">Noviembre</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartTiempoAses"></canvas>
+            </div>
+          </div>
+
+          <!-- Tiempo Promedio Acumulado — Asesoramiento -->
+          <div class="chart-card">
+            <div class="card-header">
+              <h3>Tiempo Promedio Acumulado — Asesoramiento (Días)</h3>
+              <span class="tag" id="tag-tiempo-ases-acum">Ene - Nov 2026</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartTiempoAsesAcum"></canvas>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Mapa Mundial de Vigilancia Regulatoria (con toggle Período / Acumulado) -->
+        <section class="map-section">
+          <div class="chart-card map-card">
+            <div class="card-header">
+              <div>
+                <h3 id="title-mapa-novedades">Vigilancia Regulatoria: Novedades por País</h3>
+                <span class="subtitle-mapa">Pasa el cursor sobre cada país para consultar la cantidad registrada en el período.</span>
+              </div>
+              <div class="map-header-right">
+                <div class="filter-toggle-group map-toggle-group">
+                  <button type="button" class="btn-toggle active" id="btn-mapa-periodo">Período</button>
+                  <button type="button" class="btn-toggle" id="btn-mapa-acumulado">Acumulado</button>
+                </div>
+                <span class="badge-total-nov" id="badge-total-novedades">Total Novedades: 0</span>
+                <span class="tag" id="tag-mapa">Noviembre</span>
+              </div>
+            </div>
+
+            <div class="map-container-wrapper">
+              <div id="mapa-novedades"></div>
+              <div class="map-legend">
+                <span class="legend-title">Novedades</span>
+                <div class="legend-item"><span class="legend-color" style="background:#581c87;"></span> &gt; 15</div>
+                <div class="legend-item"><span class="legend-color" style="background:#7e22ce;"></span> 10 - 15</div>
+                <div class="legend-item"><span class="legend-color" style="background:#a855f7;"></span> 5 - 9</div>
+                <div class="legend-item"><span class="legend-color" style="background:#c084fc;"></span> 2 - 4</div>
+                <div class="legend-item"><span class="legend-color" style="background:#e9d5ff;"></span> 1</div>
+                <div class="legend-item"><span class="legend-color" style="background:#e2e8f0;"></span> 0</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 2: INDICADORES SECUNDARIOS                                  -->
+      <!-- =================================================================== -->
+      <div id="tab-secundarios" class="tab-panel">
+
+        <section class="dashboard-main-grid">
+
+          <!-- 1. INFULL por Proceso -->
+          <div class="chart-card col-span-1">
+            <div class="card-header">
+              <h3 id="title-infull-proc">Solicitudes - INFULL Real vs Meta</h3>
+              <span class="tag" id="tag-infull">Noviembre</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartInfullProceso"></canvas>
+            </div>
+          </div>
+
+          <!-- 2. ONTIME por Proceso -->
+          <div class="chart-card col-span-1">
+            <div class="card-header">
+              <h3 id="title-ontime-proc">Solicitudes - ONTIME Real vs Meta</h3>
+              <span class="tag" id="tag-ontime">Noviembre</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartOntimeProceso"></canvas>
+            </div>
+          </div>
+
+          <!-- 3. Tiempo Dedicado por Proceso (con filtro años anteriores) -->
+          <div class="chart-card col-span-1">
+            <div class="card-header">
+              <h3 id="title-horas-proc">Tiempo Dedicado por Proceso (Hs)</h3>
+              <div class="card-controls">
+                <select id="select-anio-horas-proc" class="mini-select" aria-label="Año Tiempo Dedicado por Proceso">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                </select>
+                <span class="tag" id="tag-horas">Noviembre</span>
+              </div>
+            </div>
+            <div class="chart-wrapper pie-wrapper">
+              <canvas id="chartHorasProceso"></canvas>
+            </div>
+          </div>
+
+          <!-- 4. % Horas Registradas (Evolución Mensual) -->
+          <div class="chart-card col-span-1">
+            <div class="card-header">
+              <h3>% Horas Registradas (Evolución Mensual)</h3>
+              <span class="tag" id="tag-horas-reg">Ene - Nov 2026</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartHorasRegistradas"></canvas>
+            </div>
+          </div>
+
+          <!-- 5. Áreas Clientes (Período — solo % Solicitudes) -->
+          <div class="chart-card col-span-1">
+            <div class="card-header">
+              <h3 id="title-areas">Áreas Clientes: % Solicitudes</h3>
+              <span class="tag" id="tag-areas">Noviembre</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartAreasClientes"></canvas>
+            </div>
+          </div>
+
+          <!-- 6. Áreas Clientes Acumulado Ene - Nov (solo % Solicitudes) -->
+          <div class="chart-card col-span-1">
+            <div class="card-header">
+              <h3>Áreas Clientes: % Solicitudes (Acum.)</h3>
+              <span class="tag">Ene - Nov 2026</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chartAreasClientesAcum"></canvas>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Treemaps del Período -->
+        <section class="grid-2-cols">
+          <div class="chart-card card-treemap">
+            <div class="card-header">
+              <h3 id="title-treemap-solic">Solicitudes por Área</h3>
+              <span class="tag" id="tag-treemap-solic">Noviembre</span>
+            </div>
+            <div class="treemap-container" id="treemap-solic-container"></div>
+          </div>
+
+          <div class="chart-card card-treemap">
+            <div class="card-header">
+              <h3 id="title-treemap-tareas">Tipo de Tareas</h3>
+              <span class="tag" id="tag-treemap-tareas">Noviembre</span>
+            </div>
+            <div class="treemap-container" id="treemap-tareas-container"></div>
+          </div>
+        </section>
+
+        <!-- Solicitudes Acumuladas por Área (Todas las Áreas Ene - Nov) -->
+        <section class="full-width-section">
+          <div class="chart-card">
+            <div class="card-header">
+              <h3>Solicitudes por Área — Acumulado Todas las Áreas (778 Total)</h3>
+              <span class="tag">Ene - Nov 2026</span>
+            </div>
+            <div class="treemap-container treemap-full" id="treemap-todas-areas-acum"></div>
+          </div>
+        </section>
+
+      </div>
 
     </main>
 

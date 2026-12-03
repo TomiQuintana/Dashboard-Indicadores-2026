@@ -989,8 +989,8 @@ function actualizarBotonVolverKpis() {
   const estaEnSecundarios = tabSecundarios && tabSecundarios.classList.contains('active');
 
   if (estaEnPrincipales && seccionKpis) {
-    btn.innerHTML = '&#8593; Volver a ver esos datos';
-    btn.setAttribute('aria-label', 'Volver a ver esos datos');
+    btn.innerHTML = '&#8593; Volver a ver datos principales';
+    btn.setAttribute('aria-label', 'Volver a ver datos principales');
     const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 180;
     const kpiBottom = seccionKpis.getBoundingClientRect().bottom;
     if (kpiBottom < topbarBottom) {

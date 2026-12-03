@@ -513,11 +513,49 @@ function renderTreemap(containerId, items, factorEscala = 1) {
 // =========================================================================
 // INICIALIZACIÓN DE GRÁFICOS
 // =========================================================================
-const metasEvolProceso = {
-  difusion: { infull: 99.6, ontime: 81.0 },
-  asesoramiento: { infull: 100.0, ontime: 91.0 },
-  advocacy: { infull: 100.0, ontime: null },
-  proyectos: { infull: 100.0, ontime: null }
+const metasEvolProcesoPorAnio = {
+  difusion: {
+    2026: { infull: 99.6, ontime: 81.0 },
+    2025: { infull: 99.0, ontime: 72.0 },
+    2024: { infull: 97.0, ontime: 72.0 },
+    2023: { infull: 80.0, ontime: 70.0 }
+  },
+  asesoramiento: {
+    2026: { infull: 100.0, ontime: 91.0 },
+    2025: { infull: 99.0,  ontime: 82.0 },
+    2024: { infull: 96.0,  ontime: 75.0 },
+    2023: { infull: 99.0,  ontime: 70.0 }
+  },
+  advocacy: {
+    2026: { infull: 100.0, ontime: null },
+    2025: { infull: 100.0, ontime: null },
+    2024: { infull: 100.0, ontime: 100.0 },
+    2023: { infull: 100.0, ontime: 100.0 }
+  },
+  proyectos: {
+    2026: { infull: 100.0, ontime: null },
+    2025: { infull: 100.0, ontime: null },
+    2024: { infull: 100.0, ontime: 100.0 },
+    2023: { infull: 90.0,  ontime: 80.0 }
+  }
+};
+
+// Metas por año para gráficos secundarios INFULL y ONTIME por proceso
+// Orden: [Advocacy, Asesoramiento a Clientes, Difusión del conocimiento, Mejora Continua, Participación en proyectos y comites, GLOBAL]
+const metasInfullProcPorAnio = {
+  2026: [100, 100, 99.6, 98.0, 100, 100],
+  2025: [100, 99.0, 99.0, 98.0, 100, 98.0],
+  2024: [100, 96.0, 97.0, 97.0, 100, 97.0],
+  2023: [100, 99.0, 80.0, 90.0, 90.0, 85.0],
+  2022: [100, 80.0, 80.0, 90.0, 90.0, 85.0]
+};
+
+const metasOntimeProcPorAnio = {
+  2026: [null, 91.0, 81.0, null, null, 87.0],
+  2025: [null, 82.0, 72.0, null, null, 87.0],
+  2024: [100,  75.0, 72.0, 90.0, 100,  87.0],
+  2023: [100,  70.0, 70.0, 85.0, 80.0, 75.0],
+  2022: [100,  70.0, 70.0, 85.0, 80.0, 75.0]
 };
 
 function crearConfigEvolutivo(conOntime, metaInfull, metaOntime = null, yMin = 30) {
@@ -768,7 +806,7 @@ function actualizarEvolutivoProceso(clave, chartObj, selectId, tagId, noteId, co
   const tagEl = document.getElementById(tagId);
   const noteEl = document.getElementById(noteId);
   const mesCorte = getMesCorte();
-  const metas = metasEvolProceso[clave];
+  const metas = (metasEvolProcesoPorAnio[clave] && metasEvolProcesoPorAnio[clave][anio]) || metasEvolProcesoPorAnio[clave][2026];
 
   if (anio === 2026) {
     chartObj.data.labels = nombresMesesAbrev;
@@ -777,9 +815,12 @@ function actualizarEvolutivoProceso(clave, chartObj, selectId, tagId, noteId, co
     if (conOntime) {
       const ontimeData = evol2026[clave].ontime.map((v, i) => (i <= mesCorte ? v : null));
       chartObj.data.datasets[1].data = ontimeData;
+      chartObj.data.datasets[2].label = `Meta INFULL (${metas.infull}%)`;
       chartObj.data.datasets[2].data = Array(nombresMesesAbrev.length).fill(metas.infull);
+      chartObj.data.datasets[3].label = `Meta ONTIME (${metas.ontime}%)`;
       chartObj.data.datasets[3].data = Array(nombresMesesAbrev.length).fill(metas.ontime);
     } else {
+      chartObj.data.datasets[1].label = `Meta INFULL (${metas.infull}%)`;
       chartObj.data.datasets[1].data = Array(nombresMesesAbrev.length).fill(metas.infull);
     }
     if (tagEl) tagEl.textContent = `Ene - ${nombresMesesAbrev[Math.min(mesCorte, 10)]} 2026`;
@@ -790,10 +831,13 @@ function actualizarEvolutivoProceso(clave, chartObj, selectId, tagId, noteId, co
     chartObj.data.datasets[0].data = hist.infull;
     if (conOntime) {
       chartObj.data.datasets[1].data = hist.ontime;
+      chartObj.data.datasets[2].label = `Meta INFULL (${metas.infull}%)`;
       chartObj.data.datasets[2].data = Array(hist.labels.length).fill(metas.infull);
+      chartObj.data.datasets[3].label = `Meta ONTIME (${metas.ontime}%)`;
       chartObj.data.datasets[3].data = Array(hist.labels.length).fill(metas.ontime);
       if (noteEl) noteEl.textContent = `Cierre ${anio} — INFULL: ${hist.finalInfull}% | ONTIME: ${hist.finalOntime}%`;
     } else {
+      chartObj.data.datasets[1].label = `Meta INFULL (${metas.infull}%)`;
       chartObj.data.datasets[1].data = Array(hist.labels.length).fill(metas.infull);
       if (noteEl) noteEl.textContent = `Cierre ${anio} — INFULL Final: ${hist.finalInfull}%`;
     }
@@ -936,20 +980,32 @@ function actualizarHorasProceso() {
 function actualizarBotonVolverKpis() {
   const btn = document.getElementById('btn-volver-kpis');
   const tabPrincipales = document.getElementById('tab-principales');
+  const tabSecundarios = document.getElementById('tab-secundarios');
   const seccionKpis = document.getElementById('seccion-kpis-principales');
   const topbar = document.querySelector('.topbar');
-  if (!btn || !tabPrincipales || !seccionKpis) return;
+  if (!btn || !tabPrincipales) return;
 
   const estaEnPrincipales = tabPrincipales.classList.contains('active');
-  if (!estaEnPrincipales) {
-    btn.classList.remove('visible');
-    return;
-  }
+  const estaEnSecundarios = tabSecundarios && tabSecundarios.classList.contains('active');
 
-  const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 180;
-  const kpiBottom = seccionKpis.getBoundingClientRect().bottom;
-  if (kpiBottom < topbarBottom) {
-    btn.classList.add('visible');
+  if (estaEnPrincipales && seccionKpis) {
+    btn.innerHTML = '&#8593; Volver a ver esos datos';
+    btn.setAttribute('aria-label', 'Volver a ver esos datos');
+    const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 180;
+    const kpiBottom = seccionKpis.getBoundingClientRect().bottom;
+    if (kpiBottom < topbarBottom) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  } else if (estaEnSecundarios) {
+    btn.innerHTML = '&#8593; Volver al principio';
+    btn.setAttribute('aria-label', 'Volver al principio');
+    if (window.scrollY > 220) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
   } else {
     btn.classList.remove('visible');
   }
@@ -1005,6 +1061,8 @@ function actualizarInfullProceso() {
   const sel = document.getElementById('select-anio-infull-proc');
   const anio = sel ? sel.value : '2026';
   const tagEl = document.getElementById('tag-infull');
+  const metasAnio = metasInfullProcPorAnio[anio] || metasInfullProc;
+  chartInfull.data.datasets[0].data = metasAnio;
 
   if (anio === '2026') {
     const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
@@ -1022,6 +1080,8 @@ function actualizarOntimeProceso() {
   const sel = document.getElementById('select-anio-ontime-proc');
   const anio = sel ? sel.value : '2026';
   const tagEl = document.getElementById('tag-ontime');
+  const metasAnio = metasOntimeProcPorAnio[anio] || metasOntimeProc;
+  chartOntime.data.datasets[0].data = metasAnio;
 
   if (anio === '2026') {
     const d = modoFiltro === 'mes' ? dataPorMes[currentSelectedMonth] : dataTrimestres[currentSelectedQuarter];
